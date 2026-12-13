@@ -3,13 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>เพลลิสต์เพลงทัศนศึกษา</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -43,7 +40,6 @@ body {
     font-size: 15px;
 }
 
-/* Error Panel */
 .error-panel {
     display: none;
     background: #ffebee;
@@ -60,11 +56,82 @@ body {
     margin-bottom: 5px;
 }
 
-/* Loading */
 .loading {
     text-align: center;
     padding: 30px;
     color: #607d8b;
+}
+
+/* Form */
+.form-container {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+}
+
+.form-container h2 {
+    margin-top: 0;
+    color: #303f9f;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cfd8dc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #536dfe;
+}
+
+.field-error {
+    color: #d32f2f;
+    font-size: 13px;
+    margin-top: 5px;
+    display: block;
+}
+
+.form-button {
+    background: #536dfe;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.form-button:hover {
+    background: #3949ab;
+}
+
+.form-button:disabled {
+    background: #9fa8da;
+    cursor: not-allowed;
+}
+
+.success-message {
+    display: none;
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 12px;
+    border-radius: 7px;
+    margin-top: 12px;
 }
 
 /* Table */
@@ -167,7 +234,6 @@ tr:hover {
 
 /* iPad และ Tablet */
 @media (max-width: 900px) {
-
     body {
         padding: 12px;
     }
@@ -176,11 +242,7 @@ tr:hover {
         font-size: 22px;
     }
 
-    /* เปลี่ยนตารางเป็นการ์ดเพื่อไม่ให้ล้นจอ */
-    table,
-    tbody,
-    tr,
-    td {
+    table, tbody, tr, td {
         display: block;
         width: 100%;
     }
@@ -229,7 +291,6 @@ tr:hover {
 
 /* โทรศัพท์ */
 @media (max-width: 480px) {
-
     body {
         padding: 8px;
     }
@@ -269,6 +330,46 @@ tr:hover {
         <span id="errorMessage"></span>
     </div>
 
+    <!-- Form เพิ่มเพลง -->
+    <div class="form-container">
+        <h2>➕ เพิ่มเพลงใหม่</h2>
+
+        <form id="playlistForm">
+
+            <div class="form-group">
+                <label for="song_name">ชื่อเพลง *</label>
+                <input type="text" id="song_name" placeholder="กรอกชื่อเพลง">
+                <span class="field-error" id="song_name_error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="artist">ชื่อศิลปิน</label>
+                <input type="text" id="artist" placeholder="กรอกชื่อศิลปิน">
+            </div>
+
+            <div class="form-group">
+                <label for="youtube_url">ลิงก์ YouTube *</label>
+                <input type="url" id="youtube_url"
+                    placeholder="https://www.youtube.com/watch?v=...">
+                <span class="field-error" id="youtube_url_error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="added_by">ชื่อผู้เพิ่มเพลง</label>
+                <input type="text" id="added_by" placeholder="กรอกชื่อของคุณ">
+            </div>
+
+            <button type="submit" class="form-button" id="saveButton">
+                💾 บันทึกเพลง
+            </button>
+
+            <div id="successMessage" class="success-message">
+                ✅ บันทึกเพลงเรียบร้อยแล้ว
+            </div>
+
+        </form>
+    </div>
+
     <!-- Loading -->
     <div id="loading" class="loading">
         กำลังโหลดรายการเพลง...
@@ -282,7 +383,6 @@ tr:hover {
         </div>
 
         <table>
-
             <thead>
                 <tr>
                     <th style="width:5%">ID</th>
@@ -296,9 +396,7 @@ tr:hover {
                 </tr>
             </thead>
 
-            <tbody id="playlistBody">
-            </tbody>
-
+            <tbody id="playlistBody"></tbody>
         </table>
 
         <div id="emptyMessage" class="empty" style="display:none;">
@@ -329,11 +427,8 @@ const TABLE_NAME = "playlist";
 // ======================================
 
 function showError(message) {
-
     const panel = document.getElementById("errorPanel");
-
     document.getElementById("errorMessage").textContent = message;
-
     panel.style.display = "block";
 }
 
@@ -343,9 +438,7 @@ function showError(message) {
 // ======================================
 
 function hideError() {
-
     document.getElementById("errorPanel").style.display = "none";
-
 }
 
 
@@ -354,9 +447,7 @@ function hideError() {
 // ======================================
 
 function escapeHTML(value) {
-
     return String(value ?? "").replace(/[&<>"']/g, function(char) {
-
         return {
             "&": "&amp;",
             "<": "&lt;",
@@ -364,9 +455,7 @@ function escapeHTML(value) {
             '"': "&quot;",
             "'": "&#039;"
         }[char];
-
     });
-
 }
 
 
@@ -381,23 +470,17 @@ function getYoutubeID(url, savedID) {
     }
 
     try {
-
         const parsed = new URL(url);
-
         let id = "";
 
         if (parsed.hostname.includes("youtu.be")) {
-
             id = parsed.pathname.substring(1);
-
         } else {
-
             id = parsed.searchParams.get("v") || "";
 
             if (!id && parsed.pathname.includes("/embed/")) {
                 id = parsed.pathname.split("/embed/")[1].split("/")[0];
             }
-
         }
 
         if (/^[a-zA-Z0-9_-]{11}$/.test(id)) {
@@ -409,7 +492,6 @@ function getYoutubeID(url, savedID) {
     }
 
     return "";
-
 }
 
 
@@ -420,15 +502,11 @@ function getYoutubeID(url, savedID) {
 async function loadPlaylist() {
 
     const loading = document.getElementById("loading");
-
     const tbody = document.getElementById("playlistBody");
-
     const emptyMessage = document.getElementById("emptyMessage");
 
     loading.style.display = "block";
-
     tbody.innerHTML = "";
-
     emptyMessage.style.display = "none";
 
     hideError();
@@ -439,7 +517,6 @@ async function loadPlaylist() {
             `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=*&order=id.asc`,
             {
                 method: "GET",
-
                 headers: {
                     "apikey": SUPABASE_KEY,
                     "Authorization": `Bearer ${SUPABASE_KEY}`,
@@ -449,7 +526,6 @@ async function loadPlaylist() {
         );
 
         if (!response.ok) {
-
             const errorData = await response.json();
 
             throw new Error(
@@ -457,7 +533,6 @@ async function loadPlaylist() {
                 errorData.details ||
                 `HTTP Error: ${response.status}`
             );
-
         }
 
         const data = await response.json();
@@ -467,11 +542,8 @@ async function loadPlaylist() {
         }
 
         if (data.length === 0) {
-
             emptyMessage.style.display = "block";
-
             return;
-
         }
 
         data.forEach(song => {
@@ -484,7 +556,6 @@ async function loadPlaylist() {
             );
 
             const videoHTML = youtubeID
-
                 ? `
                     <iframe
                         class="video-frame"
@@ -494,7 +565,6 @@ async function loadPlaylist() {
                         loading="lazy">
                     </iframe>
                 `
-
                 : `<span>ไม่มีวิดีโอ</span>`;
 
             const date = song.created_at
@@ -516,7 +586,6 @@ async function loadPlaylist() {
                 </td>
 
                 <td data-label="วิดีโอ YouTube">
-
                     ${videoHTML}
 
                     <a
@@ -526,11 +595,8 @@ async function loadPlaylist() {
                             : "#"}"
                         target="_blank"
                         rel="noopener noreferrer">
-
                         เปิดเพลงบน YouTube
-
                     </a>
-
                 </td>
 
                 <td data-label="YouTube ID">
@@ -560,7 +626,6 @@ async function loadPlaylist() {
     } catch (error) {
 
         console.error("Supabase Error:", error);
-
         showError(error.message);
 
     } finally {
@@ -573,13 +638,122 @@ async function loadPlaylist() {
 
 
 // ======================================
+// ตรวจสอบและบันทึกเพลงใหม่
+// ======================================
+
+document.getElementById("playlistForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const songName = document.getElementById("song_name").value.trim();
+    const artist = document.getElementById("artist").value.trim();
+    const youtubeURL = document.getElementById("youtube_url").value.trim();
+    const addedBy = document.getElementById("added_by").value.trim();
+
+    const songError = document.getElementById("song_name_error");
+    const urlError = document.getElementById("youtube_url_error");
+
+    const saveButton = document.getElementById("saveButton");
+    const successMessage = document.getElementById("successMessage");
+
+    songError.textContent = "";
+    urlError.textContent = "";
+    successMessage.style.display = "none";
+
+    hideError();
+
+    let valid = true;
+
+    // ตรวจสอบชื่อเพลง
+    if (songName === "") {
+        songError.textContent = "กรุณากรอกชื่อเพลง";
+        valid = false;
+    }
+
+    // ตรวจสอบลิงก์ YouTube
+    let youtubeID = "";
+
+    if (youtubeURL === "") {
+        urlError.textContent = "กรุณากรอกลิงก์ YouTube";
+        valid = false;
+    } else {
+        youtubeID = getYoutubeID(youtubeURL, "");
+
+        if (!youtubeID) {
+            urlError.textContent = "กรุณากรอกลิงก์ YouTube ที่ถูกต้อง";
+            valid = false;
+        }
+    }
+
+    if (!valid) return;
+
+    saveButton.disabled = true;
+    saveButton.textContent = "กำลังบันทึก...";
+
+    try {
+
+        const response = await fetch(
+            `${SUPABASE_URL}/rest/v1/${TABLE_NAME}`,
+            {
+                method: "POST",
+
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": `Bearer ${SUPABASE_KEY}`,
+                    "Content-Type": "application/json",
+                    "Prefer": "return=minimal"
+                },
+
+                body: JSON.stringify({
+                    song_name: songName,
+                    artist: artist || null,
+                    youtube_url: youtubeURL,
+                    youtube_id: youtubeID,
+                    added_by: addedBy || null,
+                    status: "แสดง"
+                })
+            }
+        );
+
+        if (!response.ok) {
+            const errorData = await response.json();
+
+            throw new Error(
+                errorData.message ||
+                errorData.details ||
+                `HTTP Error: ${response.status}`
+            );
+        }
+
+        // บันทึกสำเร็จ
+        document.getElementById("playlistForm").reset();
+
+        // โหลดรายการเพลงใหม่
+        await loadPlaylist();
+
+        successMessage.style.display = "block";
+
+    } catch (error) {
+
+        console.error("Save Error:", error);
+        showError("ไม่สามารถบันทึกเพลงได้: " + error.message);
+
+    } finally {
+
+        saveButton.disabled = false;
+        saveButton.textContent = "💾 บันทึกเพลง";
+
+    }
+
+});
+
+
+// ======================================
 // เริ่มต้นทำงาน
 // ======================================
 
 document.addEventListener("DOMContentLoaded", function() {
-
     loadPlaylist();
-
 });
 
 </script>
