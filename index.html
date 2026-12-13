@@ -142,6 +142,101 @@ body {
     margin-top: 12px;
 }
 
+/* เมนูแท็บ */
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.tab-button {
+    flex: 1;
+    padding: 13px;
+    background: #c5cae9;
+    color: #303f9f;
+    font-size: 15px;
+    border-radius: 8px;
+}
+
+.tab-button.active {
+    background: #536dfe;
+    color: white;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* ช่องค้นหา */
+.search-container {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+}
+
+.search-container h2 {
+    margin-top: 0;
+    color: #303f9f;
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.search-group {
+    margin-bottom: 8px;
+}
+
+.search-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.search-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cfd8dc;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.search-group input:focus {
+    outline: none;
+    border-color: #536dfe;
+}
+
+.search-info {
+    background: #e8eaf6;
+    color: #303f9f;
+    padding: 12px;
+    border-radius: 7px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.search-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.clear-search-button {
+    background: #78909c;
+}
+
+.clear-search-button:hover {
+    background: #546e7a;
+}
+
 .table-container {
     background: white;
     padding: 15px;
@@ -358,6 +453,19 @@ tr:hover {
     .table-header h2 {
         font-size: 17px;
     }
+
+    .search-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tabs {
+        gap: 5px;
+    }
+
+    .tab-button {
+        padding: 11px 5px;
+        font-size: 13px;
+    }
 }
 </style>
 </head>
@@ -376,49 +484,124 @@ tr:hover {
         <span id="errorMessage"></span>
     </div>
 
-    <div class="form-container">
-        <h2 id="formTitle">➕ เพิ่มเพลงใหม่</h2>
+    <!-- เมนูแท็บ -->
+    <div class="tabs">
+        <button class="tab-button active" id="tabManage"
+            onclick="switchTab('manage')">
+            ➕ เพิ่มเพลง
+        </button>
 
-        <form id="playlistForm">
-
-            <div class="form-group">
-                <label for="song_name">ชื่อเพลง *</label>
-                <input type="text" id="song_name" placeholder="กรอกชื่อเพลง">
-                <span class="field-error" id="song_name_error"></span>
-            </div>
-
-            <div class="form-group">
-                <label for="artist">ชื่อศิลปิน</label>
-                <input type="text" id="artist" placeholder="กรอกชื่อศิลปิน">
-            </div>
-
-            <div class="form-group">
-                <label for="youtube_url">ลิงก์ YouTube *</label>
-                <input type="url" id="youtube_url" placeholder="https://www.youtube.com/watch?v=...">
-                <span class="field-error" id="youtube_url_error"></span>
-            </div>
-
-            <div class="form-group">
-                <label for="added_by">ชื่อผู้เพิ่มเพลง</label>
-                <input type="text" id="added_by" placeholder="กรอกชื่อของคุณ">
-            </div>
-
-            <button type="submit" class="form-button" id="saveButton">
-                💾 บันทึกเพลง
-            </button>
-
-            <button type="button" class="cancel-button" id="cancelEditButton"
-                style="display:none;" onclick="cancelEdit()">
-                ยกเลิก
-            </button>
-
-            <div id="successMessage" class="success-message">
-                ✅ บันทึกเพลงเรียบร้อยแล้ว
-            </div>
-
-        </form>
+        <button class="tab-button" id="tabSearch"
+            onclick="switchTab('search')">
+            🔍 ค้นหาเพลง
+        </button>
     </div>
 
+    <!-- แท็บที่ 1 เพิ่มเพลง -->
+    <div id="manageTab" class="tab-content active">
+
+        <div class="form-container">
+            <h2 id="formTitle">➕ เพิ่มเพลงใหม่</h2>
+
+            <form id="playlistForm">
+
+                <div class="form-group">
+                    <label for="song_name">ชื่อเพลง *</label>
+                    <input type="text" id="song_name" placeholder="กรอกชื่อเพลง">
+                    <span class="field-error" id="song_name_error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="artist">ชื่อศิลปิน</label>
+                    <input type="text" id="artist" placeholder="กรอกชื่อศิลปิน">
+                </div>
+
+                <div class="form-group">
+                    <label for="youtube_url">ลิงก์ YouTube *</label>
+                    <input type="url" id="youtube_url" placeholder="https://www.youtube.com/watch?v=...">
+                    <span class="field-error" id="youtube_url_error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="added_by">ชื่อผู้เพิ่มเพลง</label>
+                    <input type="text" id="added_by" placeholder="กรอกชื่อของคุณ">
+                </div>
+
+                <button type="submit" class="form-button" id="saveButton">
+                    💾 บันทึกเพลง
+                </button>
+
+                <button type="button" class="cancel-button" id="cancelEditButton"
+                    style="display:none;" onclick="cancelEdit()">
+                    ยกเลิก
+                </button>
+
+                <div id="successMessage" class="success-message">
+                    ✅ บันทึกเพลงเรียบร้อยแล้ว
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+
+    <!-- แท็บที่ 2 ค้นหาเพลง -->
+    <div id="searchTab" class="tab-content">
+
+        <div class="search-container">
+
+            <h2>🔍 ค้นหาเพลง</h2>
+
+            <p>กรอกเฉพาะช่องที่ต้องการค้นหา ช่องที่เว้นว่างจะไม่ถูกนำไปกรอง</p>
+
+            <div class="search-grid">
+
+                <div class="search-group">
+                    <label for="searchSong">ชื่อเพลง</label>
+                    <input type="text" id="searchSong"
+                        placeholder="ค้นหาชื่อเพลง...">
+                </div>
+
+                <div class="search-group">
+                    <label for="searchArtist">ชื่อศิลปิน</label>
+                    <input type="text" id="searchArtist"
+                        placeholder="ค้นหาชื่อศิลปิน...">
+                </div>
+
+                <div class="search-group">
+                    <label for="searchAddedBy">ชื่อผู้เพิ่มเพลง</label>
+                    <input type="text" id="searchAddedBy"
+                        placeholder="ค้นหาชื่อผู้เพิ่มเพลง...">
+                </div>
+
+                <div class="search-group">
+                    <label for="searchDateFrom">วันที่เริ่มต้น</label>
+                    <input type="date" id="searchDateFrom">
+                </div>
+
+                <div class="search-group">
+                    <label for="searchDateTo">วันที่สิ้นสุด</label>
+                    <input type="date" id="searchDateTo">
+                </div>
+
+            </div>
+
+            <div class="search-actions">
+                <button type="button" class="clear-search-button"
+                    onclick="clearSearch()">
+                    🧹 ล้างการค้นหา
+                </button>
+            </div>
+
+            <div class="search-info" id="searchResultCount">
+                พบข้อมูลทั้งหมด 0 รายการ
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ตารางรายการเพลง -->
     <div id="loading" class="loading">
         กำลังโหลดรายการเพลง...
     </div>
@@ -471,6 +654,31 @@ const SUPABASE_KEY =
 const TABLE_NAME = "playlist";
 
 let editingID = null;
+let searchTimer = null;
+let activeSearchQuery = "";
+
+
+// ======================================
+// สลับแท็บ
+// ======================================
+
+function switchTab(tab) {
+
+    document.getElementById("manageTab").classList.remove("active");
+    document.getElementById("searchTab").classList.remove("active");
+
+    document.getElementById("tabManage").classList.remove("active");
+    document.getElementById("tabSearch").classList.remove("active");
+
+    if (tab === "manage") {
+        document.getElementById("manageTab").classList.add("active");
+        document.getElementById("tabManage").classList.add("active");
+    } else {
+        document.getElementById("searchTab").classList.add("active");
+        document.getElementById("tabSearch").classList.add("active");
+    }
+
+}
 
 
 // ======================================
@@ -547,10 +755,120 @@ function getYoutubeID(url, savedID) {
 
 
 // ======================================
+// สร้างเงื่อนไขค้นหาจากช่องค้นหา
+// ======================================
+
+function buildSearchQuery() {
+
+    const params = new URLSearchParams();
+
+    params.set("select", "*");
+    params.set("order", "id.asc");
+
+    const song = document.getElementById("searchSong").value.trim();
+    const artist = document.getElementById("searchArtist").value.trim();
+    const addedBy = document.getElementById("searchAddedBy").value.trim();
+
+    const dateFrom = document.getElementById("searchDateFrom").value;
+    const dateTo = document.getElementById("searchDateTo").value;
+
+    // ค้นหาชื่อเพลงด้วย ilike
+    if (song !== "") {
+        params.set("song_name", `ilike.*${song}*`);
+    }
+
+    // ค้นหาชื่อศิลปินด้วย ilike
+    if (artist !== "") {
+        params.set("artist", `ilike.*${artist}*`);
+    }
+
+    // ค้นหาชื่อผู้เพิ่มเพลงด้วย ilike
+    if (addedBy !== "") {
+        params.set("added_by", `ilike.*${addedBy}*`);
+    }
+
+    // กรองวันที่เริ่มต้นจาก created_at
+    if (dateFrom !== "") {
+        params.set("created_at", `gte.${dateFrom}T00:00:00`);
+    }
+
+    // กรองวันที่สิ้นสุดจาก created_at
+    if (dateTo !== "") {
+
+        const nextDay = new Date(dateTo + "T00:00:00");
+        nextDay.setDate(nextDay.getDate() + 1);
+
+        const nextDate = [
+            nextDay.getFullYear(),
+            String(nextDay.getMonth() + 1).padStart(2, "0"),
+            String(nextDay.getDate()).padStart(2, "0")
+        ].join("-");
+
+        // ใช้ lt วันถัดไป เพื่อให้รวมข้อมูลตลอดวันสิ้นสุด
+        params.set("created_at", dateFrom !== ""
+            ? `gte.${dateFrom}T00:00:00`
+            : `lt.${nextDate}T00:00:00`
+        );
+
+        // ถ้ามีวันเริ่มต้นและวันสิ้นสุด ใช้ and เพื่อรวมเงื่อนไขทั้งสอง
+        if (dateFrom !== "") {
+            params.delete("created_at");
+            params.set(
+                "and",
+                `(created_at.gte.${dateFrom}T00:00:00,created_at.lt.${nextDate}T00:00:00)`
+            );
+        }
+    }
+
+    return params.toString();
+}
+
+
+// ======================================
+// เริ่มค้นหาเมื่อหยุดพิมพ์ 0.3 วินาที
+// ======================================
+
+function debounceSearch() {
+
+    clearTimeout(searchTimer);
+
+    searchTimer = setTimeout(function() {
+
+        activeSearchQuery = buildSearchQuery();
+
+        loadPlaylist(activeSearchQuery);
+
+    }, 300);
+
+}
+
+
+// ======================================
+// ล้างการค้นหา
+// ======================================
+
+function clearSearch() {
+
+    document.getElementById("searchSong").value = "";
+    document.getElementById("searchArtist").value = "";
+    document.getElementById("searchAddedBy").value = "";
+    document.getElementById("searchDateFrom").value = "";
+    document.getElementById("searchDateTo").value = "";
+
+    clearTimeout(searchTimer);
+
+    activeSearchQuery = "";
+
+    loadPlaylist("");
+
+}
+
+
+// ======================================
 // โหลดข้อมูลจาก SUPABASE
 // ======================================
 
-async function loadPlaylist() {
+async function loadPlaylist(queryString = activeSearchQuery) {
 
     const loading = document.getElementById("loading");
     const tbody = document.getElementById("playlistBody");
@@ -562,10 +880,14 @@ async function loadPlaylist() {
 
     hideError();
 
+    activeSearchQuery = queryString;
+
     try {
 
+        const query = queryString || "select=*&order=id.asc";
+
         const response = await fetch(
-            `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=*&order=id.asc`,
+            `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?${query}`,
             {
                 method: "GET",
                 headers: {
@@ -587,8 +909,15 @@ async function loadPlaylist() {
             throw new Error("รูปแบบข้อมูลที่ได้รับไม่ถูกต้อง");
         }
 
+        // แสดงจำนวนผลการค้นหา
+        document.getElementById("searchResultCount").textContent =
+            `พบข้อมูลทั้งหมด ${data.length} รายการ`;
+
         if (data.length === 0) {
+
+            emptyMessage.textContent = "ไม่พบเพลงที่ตรงกับเงื่อนไขการค้นหา";
             emptyMessage.style.display = "block";
+
             return;
         }
 
@@ -742,6 +1071,8 @@ async function editSong(id) {
         document.getElementById("song_name_error").textContent = "";
         document.getElementById("youtube_url_error").textContent = "";
         document.getElementById("successMessage").style.display = "none";
+
+        switchTab("manage");
 
         document.getElementById("playlistForm").scrollIntoView({
             behavior: "smooth",
@@ -1021,11 +1352,29 @@ document.getElementById("playlistForm").addEventListener("submit", async functio
 
 
 // ======================================
+// ตรวจจับการพิมพ์ในช่องค้นหา
+// ======================================
+
+[
+    "searchSong",
+    "searchArtist",
+    "searchAddedBy",
+    "searchDateFrom",
+    "searchDateTo"
+].forEach(function(id) {
+
+    document.getElementById(id).addEventListener("input", debounceSearch);
+    document.getElementById(id).addEventListener("change", debounceSearch);
+
+});
+
+
+// ======================================
 // เริ่มต้นทำงาน
 // ======================================
 
 document.addEventListener("DOMContentLoaded", function() {
-    loadPlaylist();
+    loadPlaylist("");
 });
 
 </script>
