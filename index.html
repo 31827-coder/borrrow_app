@@ -62,7 +62,6 @@ body {
     color: #607d8b;
 }
 
-/* Form */
 .form-container {
     background: white;
     padding: 20px;
@@ -125,6 +124,15 @@ body {
     cursor: not-allowed;
 }
 
+.cancel-button {
+    background: #78909c;
+    margin-left: 5px;
+}
+
+.cancel-button:hover {
+    background: #546e7a;
+}
+
 .success-message {
     display: none;
     background: #e8f5e9;
@@ -134,7 +142,6 @@ body {
     margin-top: 12px;
 }
 
-/* Table */
 .table-container {
     background: white;
     padding: 15px;
@@ -226,13 +233,48 @@ tr:hover {
     font-size: 12px;
 }
 
+.status-hidden {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+}
+
+.edit-button {
+    background: #ff9800;
+}
+
+.edit-button:hover {
+    background: #ef6c00;
+}
+
+.status-button {
+    background: #009688;
+}
+
+.status-button:hover {
+    background: #00796b;
+}
+
+.delete-button {
+    background: #e53935;
+}
+
+.delete-button:hover {
+    background: #c62828;
+}
+
 .empty {
     text-align: center;
     padding: 30px;
     color: #78909c;
 }
 
-/* iPad และ Tablet */
 @media (max-width: 900px) {
     body {
         padding: 12px;
@@ -287,9 +329,14 @@ tr:hover {
     .table-container {
         padding: 12px;
     }
+
+    .action-buttons {
+        align-items: flex-start;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
 }
 
-/* โทรศัพท์ */
 @media (max-width: 480px) {
     body {
         padding: 8px;
@@ -324,15 +371,13 @@ tr:hover {
         <p>รวมเพลงสำหรับการเดินทางและกิจกรรมทัศนศึกษา</p>
     </div>
 
-    <!-- Error Panel -->
     <div id="errorPanel" class="error-panel">
         <strong>⚠️ เกิดข้อผิดพลาด</strong>
         <span id="errorMessage"></span>
     </div>
 
-    <!-- Form เพิ่มเพลง -->
     <div class="form-container">
-        <h2>➕ เพิ่มเพลงใหม่</h2>
+        <h2 id="formTitle">➕ เพิ่มเพลงใหม่</h2>
 
         <form id="playlistForm">
 
@@ -349,8 +394,7 @@ tr:hover {
 
             <div class="form-group">
                 <label for="youtube_url">ลิงก์ YouTube *</label>
-                <input type="url" id="youtube_url"
-                    placeholder="https://www.youtube.com/watch?v=...">
+                <input type="url" id="youtube_url" placeholder="https://www.youtube.com/watch?v=...">
                 <span class="field-error" id="youtube_url_error"></span>
             </div>
 
@@ -363,6 +407,11 @@ tr:hover {
                 💾 บันทึกเพลง
             </button>
 
+            <button type="button" class="cancel-button" id="cancelEditButton"
+                style="display:none;" onclick="cancelEdit()">
+                ยกเลิก
+            </button>
+
             <div id="successMessage" class="success-message">
                 ✅ บันทึกเพลงเรียบร้อยแล้ว
             </div>
@@ -370,7 +419,6 @@ tr:hover {
         </form>
     </div>
 
-    <!-- Loading -->
     <div id="loading" class="loading">
         กำลังโหลดรายการเพลง...
     </div>
@@ -388,11 +436,12 @@ tr:hover {
                     <th style="width:5%">ID</th>
                     <th style="width:12%">ชื่อเพลง</th>
                     <th style="width:10%">ศิลปิน</th>
-                    <th style="width:25%">วิดีโอ YouTube</th>
-                    <th style="width:10%">YouTube ID</th>
-                    <th style="width:10%">ผู้เพิ่มเพลง</th>
-                    <th style="width:13%">วันที่เพิ่ม</th>
-                    <th style="width:10%">สถานะ</th>
+                    <th style="width:22%">วิดีโอ YouTube</th>
+                    <th style="width:9%">YouTube ID</th>
+                    <th style="width:9%">ผู้เพิ่มเพลง</th>
+                    <th style="width:11%">วันที่เพิ่ม</th>
+                    <th style="width:8%">สถานะ</th>
+                    <th style="width:14%">จัดการ</th>
                 </tr>
             </thead>
 
@@ -420,6 +469,8 @@ const SUPABASE_KEY =
 "sb_publishable_9AZtYdLZ49aBFmM9ngxU1Q_eBFKnxml";
 
 const TABLE_NAME = "playlist";
+
+let editingID = null;
 
 
 // ======================================
@@ -527,12 +578,7 @@ async function loadPlaylist() {
 
         if (!response.ok) {
             const errorData = await response.json();
-
-            throw new Error(
-                errorData.message ||
-                errorData.details ||
-                `HTTP Error: ${response.status}`
-            );
+            throw new Error(errorData.message || errorData.details || `HTTP Error: ${response.status}`);
         }
 
         const data = await response.json();
@@ -571,52 +617,62 @@ async function loadPlaylist() {
                 ? new Date(song.created_at).toLocaleString("th-TH")
                 : "-";
 
+            const currentStatus = song.status || "แสดง";
+
+            const statusClass = currentStatus === "ซ่อน"
+                ? "status status-hidden"
+                : "status";
+
             tr.innerHTML = `
 
-                <td data-label="ID">
-                    ${escapeHTML(song.id)}
-                </td>
+                <td data-label="ID">${escapeHTML(song.id)}</td>
 
-                <td data-label="ชื่อเพลง">
-                    ${escapeHTML(song.song_name)}
-                </td>
+                <td data-label="ชื่อเพลง">${escapeHTML(song.song_name)}</td>
 
-                <td data-label="ศิลปิน">
-                    ${escapeHTML(song.artist || "-")}
-                </td>
+                <td data-label="ศิลปิน">${escapeHTML(song.artist || "-")}</td>
 
                 <td data-label="วิดีโอ YouTube">
                     ${videoHTML}
-
-                    <a
-                        class="song-link"
-                        href="${youtubeID
-                            ? `https://www.youtube.com/watch?v=${youtubeID}`
-                            : "#"}"
-                        target="_blank"
-                        rel="noopener noreferrer">
+                    <a class="song-link"
+                       href="${youtubeID ? `https://www.youtube.com/watch?v=${youtubeID}` : "#"}"
+                       target="_blank"
+                       rel="noopener noreferrer">
                         เปิดเพลงบน YouTube
                     </a>
                 </td>
 
-                <td data-label="YouTube ID">
-                    ${escapeHTML(song.youtube_id || "-")}
-                </td>
+                <td data-label="YouTube ID">${escapeHTML(song.youtube_id || "-")}</td>
 
-                <td data-label="ผู้เพิ่มเพลง">
-                    ${escapeHTML(song.added_by || "-")}
-                </td>
+                <td data-label="ผู้เพิ่มเพลง">${escapeHTML(song.added_by || "-")}</td>
 
-                <td data-label="วันที่เพิ่ม">
-                    ${escapeHTML(date)}
-                </td>
+                <td data-label="วันที่เพิ่ม">${escapeHTML(date)}</td>
 
                 <td data-label="สถานะ">
-                    <span class="status">
-                        ${escapeHTML(song.status || "-")}
+                    <span class="${statusClass}">
+                        ${escapeHTML(currentStatus)}
                     </span>
                 </td>
 
+                <td data-label="จัดการ">
+                    <div class="action-buttons">
+
+                        <button class="edit-button"
+                            onclick="editSong(${Number(song.id)})">
+                            ✏️ แก้ไข
+                        </button>
+
+                        <button class="status-button"
+                            onclick="changeStatus(${Number(song.id)}, '${escapeHTML(currentStatus)}')">
+                            🔄 เปลี่ยนสถานะ
+                        </button>
+
+                        <button class="delete-button"
+                            onclick="deleteSong(${Number(song.id)})">
+                            🗑️ ลบ
+                        </button>
+
+                    </div>
+                </td>
             `;
 
             tbody.appendChild(tr);
@@ -638,7 +694,196 @@ async function loadPlaylist() {
 
 
 // ======================================
-// ตรวจสอบและบันทึกเพลงใหม่
+// เปิดฟอร์มแก้ไขพร้อมข้อมูลเดิม
+// ======================================
+
+async function editSong(id) {
+
+    hideError();
+
+    try {
+
+        const response = await fetch(
+            `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${encodeURIComponent(id)}&select=*`,
+            {
+                method: "GET",
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": `Bearer ${SUPABASE_KEY}`,
+                    "Content-Type": "application/json"
+                }
+            }
+        );
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.message || "ไม่สามารถโหลดข้อมูลเพลงได้");
+        }
+
+        const data = await response.json();
+
+        if (!data || data.length === 0) {
+            throw new Error("ไม่พบข้อมูลเพลงที่ต้องการแก้ไข");
+        }
+
+        const song = data[0];
+
+        editingID = id;
+
+        document.getElementById("song_name").value = song.song_name || "";
+        document.getElementById("artist").value = song.artist || "";
+        document.getElementById("youtube_url").value = song.youtube_url || "";
+        document.getElementById("added_by").value = song.added_by || "";
+
+        document.getElementById("formTitle").textContent = "✏️ แก้ไขข้อมูลเพลง";
+        document.getElementById("saveButton").textContent = "💾 บันทึกการแก้ไข";
+        document.getElementById("cancelEditButton").style.display = "inline-block";
+
+        document.getElementById("song_name_error").textContent = "";
+        document.getElementById("youtube_url_error").textContent = "";
+        document.getElementById("successMessage").style.display = "none";
+
+        document.getElementById("playlistForm").scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    } catch (error) {
+
+        console.error("Edit Error:", error);
+        showError(error.message);
+
+    }
+
+}
+
+
+// ======================================
+// ยกเลิกการแก้ไข
+// ======================================
+
+function cancelEdit() {
+
+    editingID = null;
+
+    document.getElementById("playlistForm").reset();
+
+    document.getElementById("formTitle").textContent = "➕ เพิ่มเพลงใหม่";
+    document.getElementById("saveButton").textContent = "💾 บันทึกเพลง";
+    document.getElementById("cancelEditButton").style.display = "none";
+
+    document.getElementById("song_name_error").textContent = "";
+    document.getElementById("youtube_url_error").textContent = "";
+    document.getElementById("successMessage").style.display = "none";
+
+    hideError();
+
+}
+
+
+// ======================================
+// เปลี่ยนสถานะ แสดง / ซ่อน
+// ======================================
+
+async function changeStatus(id, currentStatus) {
+
+    const newStatus = currentStatus === "แสดง" ? "ซ่อน" : "แสดง";
+
+    const confirmed = confirm(
+        `ต้องการเปลี่ยนสถานะเป็น "${newStatus}" ใช่หรือไม่?`
+    );
+
+    if (!confirmed) return;
+
+    hideError();
+
+    try {
+
+        const response = await fetch(
+            `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${encodeURIComponent(id)}`,
+            {
+                method: "PATCH",
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": `Bearer ${SUPABASE_KEY}`,
+                    "Content-Type": "application/json",
+                    "Prefer": "return=minimal"
+                },
+                body: JSON.stringify({
+                    status: newStatus
+                })
+            }
+        );
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.message || errorData.details || "ไม่สามารถเปลี่ยนสถานะได้");
+        }
+
+        await loadPlaylist();
+
+    } catch (error) {
+
+        console.error("Status Error:", error);
+        showError("เปลี่ยนสถานะไม่สำเร็จ: " + error.message);
+
+    }
+
+}
+
+
+// ======================================
+// ลบเพลง
+// ======================================
+
+async function deleteSong(id) {
+
+    const confirmed = confirm(
+        "คุณต้องการลบเพลงรายการนี้ใช่หรือไม่?\nข้อมูลที่ลบแล้วจะไม่สามารถเรียกคืนได้"
+    );
+
+    if (!confirmed) return;
+
+    hideError();
+
+    try {
+
+        const response = await fetch(
+            `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${encodeURIComponent(id)}`,
+            {
+                method: "DELETE",
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": `Bearer ${SUPABASE_KEY}`,
+                    "Content-Type": "application/json",
+                    "Prefer": "return=minimal"
+                }
+            }
+        );
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.message || errorData.details || "ไม่สามารถลบข้อมูลได้");
+        }
+
+        if (String(editingID) === String(id)) {
+            cancelEdit();
+        }
+
+        await loadPlaylist();
+
+    } catch (error) {
+
+        console.error("Delete Error:", error);
+        showError("ลบข้อมูลไม่สำเร็จ: " + error.message);
+
+    }
+
+}
+
+
+// ======================================
+// ตรวจสอบและบันทึกเพลงใหม่ / แก้ไขเพลง
 // ======================================
 
 document.getElementById("playlistForm").addEventListener("submit", async function(event) {
@@ -664,13 +909,11 @@ document.getElementById("playlistForm").addEventListener("submit", async functio
 
     let valid = true;
 
-    // ตรวจสอบชื่อเพลง
     if (songName === "") {
         songError.textContent = "กรุณากรอกชื่อเพลง";
         valid = false;
     }
 
-    // ตรวจสอบลิงก์ YouTube
     let youtubeID = "";
 
     if (youtubeURL === "") {
@@ -692,56 +935,85 @@ document.getElementById("playlistForm").addEventListener("submit", async functio
 
     try {
 
-        const response = await fetch(
-            `${SUPABASE_URL}/rest/v1/${TABLE_NAME}`,
-            {
-                method: "POST",
+        const songData = {
+            song_name: songName,
+            artist: artist || null,
+            youtube_url: youtubeURL,
+            youtube_id: youtubeID,
+            added_by: addedBy || null
+        };
 
-                headers: {
-                    "apikey": SUPABASE_KEY,
-                    "Authorization": `Bearer ${SUPABASE_KEY}`,
-                    "Content-Type": "application/json",
-                    "Prefer": "return=minimal"
-                },
+        let response;
 
-                body: JSON.stringify({
-                    song_name: songName,
-                    artist: artist || null,
-                    youtube_url: youtubeURL,
-                    youtube_id: youtubeID,
-                    added_by: addedBy || null,
-                    status: "แสดง"
-                })
-            }
-        );
+        if (editingID !== null) {
+
+            response = await fetch(
+                `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${encodeURIComponent(editingID)}`,
+                {
+                    method: "PATCH",
+                    headers: {
+                        "apikey": SUPABASE_KEY,
+                        "Authorization": `Bearer ${SUPABASE_KEY}`,
+                        "Content-Type": "application/json",
+                        "Prefer": "return=minimal"
+                    },
+                    body: JSON.stringify(songData)
+                }
+            );
+
+        } else {
+
+            songData.status = "แสดง";
+
+            response = await fetch(
+                `${SUPABASE_URL}/rest/v1/${TABLE_NAME}`,
+                {
+                    method: "POST",
+                    headers: {
+                        "apikey": SUPABASE_KEY,
+                        "Authorization": `Bearer ${SUPABASE_KEY}`,
+                        "Content-Type": "application/json",
+                        "Prefer": "return=minimal"
+                    },
+                    body: JSON.stringify(songData)
+                }
+            );
+
+        }
 
         if (!response.ok) {
             const errorData = await response.json();
-
-            throw new Error(
-                errorData.message ||
-                errorData.details ||
-                `HTTP Error: ${response.status}`
-            );
+            throw new Error(errorData.message || errorData.details || `HTTP Error: ${response.status}`);
         }
 
-        // บันทึกสำเร็จ
+        const wasEditing = editingID !== null;
+
+        editingID = null;
         document.getElementById("playlistForm").reset();
 
-        // โหลดรายการเพลงใหม่
+        document.getElementById("formTitle").textContent = "➕ เพิ่มเพลงใหม่";
+        document.getElementById("cancelEditButton").style.display = "none";
+
         await loadPlaylist();
+
+        successMessage.textContent = wasEditing
+            ? "✅ แก้ไขข้อมูลเพลงเรียบร้อยแล้ว"
+            : "✅ บันทึกเพลงเรียบร้อยแล้ว";
 
         successMessage.style.display = "block";
 
     } catch (error) {
 
         console.error("Save Error:", error);
-        showError("ไม่สามารถบันทึกเพลงได้: " + error.message);
+        showError("ไม่สามารถบันทึกข้อมูลได้: " + error.message);
 
     } finally {
 
         saveButton.disabled = false;
-        saveButton.textContent = "💾 บันทึกเพลง";
+
+        saveButton.textContent = editingID !== null
+            ? "💾 บันทึกการแก้ไข"
+            : "💾 บันทึกเพลง";
 
     }
 
