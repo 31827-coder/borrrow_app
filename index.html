@@ -43,6 +43,87 @@ body {
     font-size: 14px;
 }
 
+/* FORM */
+
+.form-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.form-card h2 {
+    margin: 0 0 18px;
+    font-size: 20px;
+    color: #1e40af;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #2563eb;
+}
+
+.field-error {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 5px;
+    display: block;
+    min-height: 17px;
+}
+
+.save-button {
+    width: 100%;
+    padding: 13px;
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.save-button:hover {
+    background: #15803d;
+}
+
+.save-button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+.success-message {
+    display: none;
+    background: #dcfce7;
+    color: #166534;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+/* INFORMATION */
+
 .info {
     display: flex;
     justify-content: space-between;
@@ -225,7 +306,64 @@ td:nth-child(5) {
         <pre id="errorMessage"></pre>
     </div>
 
+    <!-- FORM เพิ่มรายการยืม -->
+
+    <div class="form-card">
+
+        <h2>📝 บันทึกการยืมอุปกรณ์</h2>
+
+        <form id="borrowForm" novalidate>
+
+            <div class="form-group">
+
+                <label for="item">
+                    ของที่ยืม (item)
+                </label>
+
+                <input
+                    type="text"
+                    id="item"
+                    placeholder="กรอกชื่ออุปกรณ์ที่ต้องการยืม"
+                >
+
+                <span id="itemError" class="field-error"></span>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="borrower">
+                    ผู้ยืม (borrower)
+                </label>
+
+                <input
+                    type="text"
+                    id="borrower"
+                    placeholder="กรอกชื่อผู้ยืม"
+                >
+
+                <span id="borrowerError" class="field-error"></span>
+
+            </div>
+
+            <button
+                type="submit"
+                id="saveButton"
+                class="save-button"
+            >
+                💾 บันทึกข้อมูล
+            </button>
+
+            <div id="successMessage" class="success-message">
+                บันทึกข้อมูลสำเร็จ!
+            </div>
+
+        </form>
+
+    </div>
+
     <div class="info">
+
         <div class="count">
             จำนวนรายการทั้งหมด:
             <span id="totalCount">0</span> รายการ
@@ -234,6 +372,7 @@ td:nth-child(5) {
         <button onclick="loadData()">
             🔄 รีเฟรชข้อมูล
         </button>
+
     </div>
 
     <div class="table-card">
@@ -288,6 +427,145 @@ const PAGE_SIZE = 1000;
 
 
 // ==============================
+// ADD NEW BORROW
+// ==============================
+
+const borrowForm = document.getElementById("borrowForm");
+
+borrowForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const itemInput = document.getElementById("item");
+    const borrowerInput = document.getElementById("borrower");
+
+    const itemError = document.getElementById("itemError");
+    const borrowerError = document.getElementById("borrowerError");
+
+    const saveButton = document.getElementById("saveButton");
+    const successMessage = document.getElementById("successMessage");
+
+    // รับข้อมูลและตัดช่องว่างหัวท้าย
+
+    const item = itemInput.value.trim();
+    const borrower = borrowerInput.value.trim();
+
+    // ล้างข้อความเตือนเดิม
+
+    itemError.textContent = "";
+    borrowerError.textContent = "";
+    successMessage.style.display = "none";
+
+    let valid = true;
+
+    // ตรวจสอบชื่ออุปกรณ์
+
+    if (!item) {
+
+        itemError.textContent = "กรุณากรอกชื่ออุปกรณ์ที่ยืม";
+        valid = false;
+
+    }
+
+    // ตรวจสอบชื่อผู้ยืม
+
+    if (!borrower) {
+
+        borrowerError.textContent = "กรุณากรอกชื่อผู้ยืม";
+        valid = false;
+
+    }
+
+    // หากข้อมูลไม่ถูกต้อง ไม่บันทึก
+
+    if (!valid) {
+        return;
+    }
+
+    saveButton.disabled = true;
+    saveButton.textContent = "กำลังบันทึก...";
+
+    try {
+
+        // ส่งข้อมูลไป Supabase
+
+        const response = await fetch(
+            SUPABASE_URL + TABLE_NAME,
+            {
+
+                method: "POST",
+
+                headers: {
+
+                    "apikey": SUPABASE_KEY,
+
+                    "Authorization": "Bearer " + SUPABASE_KEY,
+
+                    "Content-Type": "application/json",
+
+                    "Prefer": "return=minimal"
+
+                },
+
+                body: JSON.stringify({
+
+                    item: item,
+
+                    borrower: borrower,
+
+                    status: "ยืมอยู่"
+
+                })
+
+            }
+        );
+
+        if (!response.ok) {
+
+            const errorText = await response.text();
+
+            throw new Error(
+                `HTTP ${response.status}\n${errorText}`
+            );
+
+        }
+
+        // บันทึกสำเร็จ
+
+        borrowForm.reset();
+
+        successMessage.textContent =
+            "✅ บันทึกข้อมูลการยืมสำเร็จ!";
+
+        successMessage.style.display = "block";
+
+        // โหลดรายการใหม่
+
+        await loadData();
+
+    } catch (error) {
+
+        console.error("Insert Error:", error);
+
+        const errorPanel = document.getElementById("errorPanel");
+
+        errorPanel.style.display = "block";
+
+        document.getElementById("errorMessage").textContent =
+            "ไม่สามารถบันทึกข้อมูลได้\n\n" +
+            error.message;
+
+    } finally {
+
+        saveButton.disabled = false;
+        saveButton.textContent = "💾 บันทึกข้อมูล";
+
+    }
+
+});
+
+
+// ==============================
 // LOAD DATA
 // ==============================
 
@@ -313,6 +591,7 @@ async function loadData() {
         let start = 0;
 
         // ดึงข้อมูลทุกหน้า
+
         while (true) {
 
             const url = new URL(
@@ -356,9 +635,11 @@ async function loadData() {
             const data = await response.json();
 
             if (!Array.isArray(data)) {
+
                 throw new Error(
                     "รูปแบบข้อมูลที่ได้รับไม่ถูกต้อง"
                 );
+
             }
 
             allData = allData.concat(data);
@@ -372,12 +653,14 @@ async function loadData() {
         }
 
         // แสดงจำนวนข้อมูล
+
         document.getElementById("totalCount").textContent =
             allData.length.toLocaleString("th-TH");
 
         loading.style.display = "none";
 
         // กรณีไม่มีข้อมูล
+
         if (allData.length === 0) {
 
             empty.style.display = "block";
@@ -386,6 +669,7 @@ async function loadData() {
         }
 
         // แสดงตาราง
+
         table.style.display = "table";
 
         allData.forEach(row => {
@@ -393,15 +677,19 @@ async function loadData() {
             const tr = document.createElement("tr");
 
             // ID
+
             addCell(tr, row.id);
 
             // ชื่ออุปกรณ์
+
             addCell(tr, row.item);
 
             // ชื่อผู้ยืม
+
             addCell(tr, row.borrower);
 
             // สถานะ
+
             const statusCell = document.createElement("td");
 
             const badge = document.createElement("span");
@@ -413,7 +701,9 @@ async function loadData() {
             badge.textContent = status || "-";
 
             if (status.includes("คืน")) {
+
                 badge.classList.add("returned");
+
             }
 
             statusCell.appendChild(badge);
@@ -421,6 +711,7 @@ async function loadData() {
             tr.appendChild(statusCell);
 
             // วันที่ยืม
+
             const dateCell = document.createElement("td");
 
             if (row.created_at) {
