@@ -8,7 +8,7 @@
 <style>
 
 /* =================================
-   ตัวแปรสีหลักของเว็บไซต์
+   ตัวแปรสีหลัก
 ================================= */
 
 :root {
@@ -61,7 +61,7 @@ body {
 button {
     min-height: 44px;
     background: var(--color-primary);
-    color: var(--color-white);
+    color: white;
     border: none;
     padding: 10px 18px;
     border-radius: 7px;
@@ -80,12 +80,12 @@ button:disabled {
 }
 
 /* =================================
-   หัวเว็บไซต์และโลโก้
+   หัวเว็บไซต์
 ================================= */
 
 .header {
     background: var(--color-blue);
-    color: var(--color-white);
+    color: white;
     padding: 25px;
     border-radius: 14px;
     margin-bottom: 20px;
@@ -116,19 +116,17 @@ button:disabled {
 .header h1 {
     margin: 0 0 8px;
     font-size: 26px;
-    color: var(--color-white);
     overflow-wrap: anywhere;
 }
 
 .header p {
     margin: 0;
     font-size: 15px;
-    color: var(--color-white);
     overflow-wrap: anywhere;
 }
 
 /* =================================
-   ข้อความแจ้งเตือน
+   แจ้งเตือน
 ================================= */
 
 .error-panel {
@@ -150,7 +148,7 @@ button:disabled {
 .loading {
     text-align: center;
     padding: 30px;
-    color: #ffffff;
+    color: white;
 }
 
 /* =================================
@@ -158,7 +156,7 @@ button:disabled {
 ================================= */
 
 .form-container {
-    background: var(--color-white);
+    background: white;
     padding: 20px;
     border-radius: 12px;
     border: 1px solid var(--color-border);
@@ -191,7 +189,7 @@ button:disabled {
     border: 1px solid var(--color-border);
     border-radius: 7px;
     font-size: 15px;
-    background: var(--color-white);
+    background: white;
     color: var(--color-text);
 }
 
@@ -209,25 +207,9 @@ button:disabled {
 
 .form-button {
     background: var(--color-primary);
-    color: var(--color-white);
-    border: none;
     padding: 12px 25px;
-    border-radius: 7px;
-    cursor: pointer;
     font-size: 15px;
-    min-height: 44px;
 }
-
-.form-button:hover {
-    background: var(--color-primary-hover);
-}
-
-.form-button:disabled {
-    background: #9fa8da;
-    cursor: not-allowed;
-}
-
-/* ปุ่มรองสีเขียว */
 
 .cancel-button {
     background: var(--color-secondary);
@@ -270,7 +252,7 @@ button:disabled {
 
 .tab-button.active {
     background: var(--color-blue);
-    color: var(--color-white);
+    color: white;
 }
 
 .tab-content {
@@ -282,91 +264,11 @@ button:disabled {
 }
 
 /* =================================
-   ช่องค้นหา
-================================= */
-
-.search-container {
-    background: var(--color-white);
-    padding: 20px;
-    border-radius: 12px;
-    border: 1px solid var(--color-border);
-    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-    margin-bottom: 20px;
-    min-width: 0;
-}
-
-.search-container h2 {
-    margin-top: 0;
-    color: var(--color-blue-dark);
-}
-
-.search-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.search-group {
-    margin-bottom: 8px;
-    min-width: 0;
-}
-
-.search-group label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 6px;
-}
-
-.search-group input {
-    width: 100%;
-    max-width: 100%;
-    min-height: 44px;
-    padding: 12px;
-    border: 1px solid var(--color-border);
-    border-radius: 7px;
-    font-size: 14px;
-    background: var(--color-white);
-    color: var(--color-text);
-}
-
-.search-group input:focus {
-    outline: none;
-    border-color: var(--color-blue);
-}
-
-.search-info {
-    background: var(--color-light-blue);
-    color: var(--color-blue-dark);
-    padding: 12px;
-    border-radius: 7px;
-    margin-top: 12px;
-    font-weight: bold;
-    overflow-wrap: anywhere;
-}
-
-.search-actions {
-    display: flex;
-    gap: 8px;
-    margin-top: 12px;
-    flex-wrap: wrap;
-}
-
-/* ปุ่มล้างค้นหาสีเขียว */
-
-.clear-search-button {
-    background: var(--color-secondary);
-}
-
-.clear-search-button:hover {
-    background: var(--color-secondary-hover);
-}
-
-/* =================================
    ตารางรายการเพลง
 ================================= */
 
 .table-container {
-    background: var(--color-white);
+    background: white;
     padding: 15px;
     border-radius: 12px;
     border: 1px solid var(--color-border);
@@ -445,7 +347,6 @@ tr:hover {
     padding: 5px 10px;
     border-radius: 20px;
     font-size: 12px;
-    overflow-wrap: anywhere;
 }
 
 .status-hidden {
@@ -471,34 +372,18 @@ tr:hover {
     font-size: 12px;
 }
 
-/* ปุ่มแก้ไขสีเขียว */
-
-.edit-button {
-    background: var(--color-secondary);
-}
-
-.edit-button:hover {
-    background: var(--color-secondary-hover);
-}
-
-/* ปุ่มเปลี่ยนสถานะสีเขียว */
-
+.edit-button,
 .status-button {
     background: var(--color-secondary);
 }
 
+.edit-button:hover,
 .status-button:hover {
     background: var(--color-secondary-hover);
 }
 
-/* ปุ่มลบสีแดง */
-
 .delete-button {
     background: var(--color-primary);
-}
-
-.delete-button:hover {
-    background: var(--color-primary-hover);
 }
 
 .empty {
@@ -509,7 +394,109 @@ tr:hover {
 }
 
 /* =================================
-   iPad แนวตั้งและหน้าจอขนาดกลาง
+   หน้าเล่นเพลง
+================================= */
+
+.player-container {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    margin-bottom: 20px;
+}
+
+.player-container h2,
+.player-container h3 {
+    color: var(--color-blue-dark);
+}
+
+.current-song-info {
+    background: var(--color-light-blue);
+    color: var(--color-blue-dark);
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.main-player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: black;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.main-player iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.player-playlist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.player-song {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    cursor: pointer;
+    background: white;
+    text-align: left;
+    color: var(--color-text);
+    width: 100%;
+}
+
+.player-song:hover,
+.player-song.active {
+    background: var(--color-light-blue);
+    border: 1px solid var(--color-blue);
+}
+
+.player-rank {
+    background: var(--color-blue);
+    color: white;
+    min-width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.player-song-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.player-song-info strong {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.player-song-info small {
+    color: #607d8b;
+}
+
+.player-empty {
+    text-align: center;
+    padding: 25px;
+    color: #78909c;
+    background: #f5f9fc;
+    border-radius: 8px;
+}
+
+/* =================================
+   iPad และหน้าจอขนาดกลาง
 ================================= */
 
 @media (min-width: 701px) and (max-width: 900px) {
@@ -555,8 +542,7 @@ tr:hover {
 }
 
 /* =================================
-   หน้าจอแคบกว่า 700px
-   เปลี่ยนตารางเป็นการ์ด
+   หน้าจอเล็กกว่า 700px
 ================================= */
 
 @media (max-width: 700px) {
@@ -579,7 +565,7 @@ tr:hover {
     }
 
     .form-container,
-    .search-container {
+    .player-container {
         padding: 15px;
     }
 
@@ -590,11 +576,6 @@ tr:hover {
     .tab-button {
         padding: 12px 5px;
         font-size: 14px;
-    }
-
-    .search-grid {
-        grid-template-columns: 1fr;
-        gap: 8px;
     }
 
     .table-container {
@@ -648,15 +629,12 @@ tr:hover {
         border-bottom: 1px solid #eeeeee;
         font-size: 13px;
         min-width: 0;
-        overflow-wrap: anywhere;
-        word-break: break-word;
     }
 
     .table-container td::before {
         content: attr(data-label);
         font-weight: bold;
         color: var(--color-blue-dark);
-        overflow-wrap: anywhere;
     }
 
     .table-container td:last-child {
@@ -667,17 +645,6 @@ tr:hover {
         width: 100%;
         max-width: 320px;
         display: block;
-    }
-
-    .song-link {
-        margin-top: 8px;
-        min-height: 44px;
-        display: flex;
-        align-items: center;
-    }
-
-    .status {
-        width: fit-content;
     }
 
     .action-buttons {
@@ -694,17 +661,19 @@ tr:hover {
         flex: 1 1 110px;
         min-height: 44px;
         font-size: 13px;
-        padding: 8px;
     }
 
-    .empty {
-        padding: 20px 10px;
-        font-size: 14px;
+    .player-container {
+        padding: 12px;
+    }
+
+    .player-song {
+        padding: 10px;
     }
 }
 
 /* =================================
-   โทรศัพท์และ Split View ที่แคบมาก
+   โทรศัพท์
 ================================= */
 
 @media (max-width: 480px) {
@@ -737,13 +706,11 @@ tr:hover {
         font-size: 12px;
     }
 
-    .form-container,
-    .search-container {
+    .form-container {
         padding: 12px;
     }
 
-    .form-container h2,
-    .search-container h2 {
+    .form-container h2 {
         font-size: 18px;
     }
 
@@ -788,18 +755,10 @@ tr:hover {
         margin: 4px 0;
     }
 
-    .search-actions button {
-        width: 100%;
-    }
-
     .table-header button {
         width: 100%;
     }
 }
-
-/* =================================
-   Split View ขนาดเล็กมาก
-================================= */
 
 @media (max-width: 350px) {
 
@@ -829,7 +788,8 @@ tr:hover {
 
 <div class="container">
 
-    <!-- หัวเว็บและโลโก้ -->
+    <!-- หัวเว็บไซต์ -->
+
     <div class="header">
 
         <img
@@ -846,165 +806,201 @@ tr:hover {
 
     </div>
 
+    <!-- แจ้งเตือน -->
+
     <div id="errorPanel" class="error-panel">
         <strong>⚠️ เกิดข้อผิดพลาด</strong>
         <span id="errorMessage"></span>
     </div>
 
     <!-- เมนูแท็บ -->
+
     <div class="tabs">
-        <button class="tab-button active" id="tabManage"
+
+        <button class="tab-button active"
+            id="tabManage"
             onclick="switchTab('manage')">
             ➕ เพิ่มเพลง
         </button>
 
-        <button class="tab-button" id="tabSearch"
-            onclick="switchTab('search')">
-            🔍 ค้นหาเพลง
+        <button class="tab-button"
+            id="tabPlayer"
+            onclick="switchTab('player')">
+            🎬 เล่นเพลง
         </button>
+
     </div>
 
-    <!-- แท็บที่ 1 เพิ่มเพลง -->
+
+    <!-- =================================
+         แท็บที่ 1 เพิ่มและจัดการเพลง
+    ================================== -->
+
     <div id="manageTab" class="tab-content active">
 
         <div class="form-container">
+
             <h2 id="formTitle">➕ เพิ่มเพลงใหม่</h2>
 
             <form id="playlistForm">
 
                 <div class="form-group">
                     <label for="song_name">ชื่อเพลง *</label>
-                    <input type="text" id="song_name" placeholder="กรอกชื่อเพลง">
-                    <span class="field-error" id="song_name_error"></span>
+                    <input type="text"
+                        id="song_name"
+                        placeholder="กรอกชื่อเพลง">
+                    <span class="field-error"
+                        id="song_name_error"></span>
                 </div>
 
                 <div class="form-group">
                     <label for="artist">ชื่อศิลปิน</label>
-                    <input type="text" id="artist" placeholder="กรอกชื่อศิลปิน">
+                    <input type="text"
+                        id="artist"
+                        placeholder="กรอกชื่อศิลปิน">
+                </div>
+
+                <div class="form-group">
+                    <label for="rank">อันดับเพลง *</label>
+                    <input type="number"
+                        id="rank"
+                        min="1"
+                        step="1"
+                        value="1"
+                        placeholder="เช่น 1, 2, 3">
+                    <span class="field-error"
+                        id="rank_error"></span>
                 </div>
 
                 <div class="form-group">
                     <label for="youtube_url">ลิงก์ YouTube *</label>
-                    <input type="url" id="youtube_url" placeholder="https://www.youtube.com/watch?v=...">
-                    <span class="field-error" id="youtube_url_error"></span>
+                    <input type="url"
+                        id="youtube_url"
+                        placeholder="https://www.youtube.com/watch?v=...">
+                    <span class="field-error"
+                        id="youtube_url_error"></span>
                 </div>
 
                 <div class="form-group">
                     <label for="added_by">ชื่อผู้เพิ่มเพลง</label>
-                    <input type="text" id="added_by" placeholder="กรอกชื่อของคุณ">
+                    <input type="text"
+                        id="added_by"
+                        placeholder="กรอกชื่อของคุณ">
                 </div>
 
-                <button type="submit" class="form-button" id="saveButton">
+                <button type="submit"
+                    class="form-button"
+                    id="saveButton">
                     💾 บันทึกเพลง
                 </button>
 
-                <button type="button" class="cancel-button" id="cancelEditButton"
-                    style="display:none;" onclick="cancelEdit()">
+                <button type="button"
+                    class="cancel-button"
+                    id="cancelEditButton"
+                    style="display:none;"
+                    onclick="cancelEdit()">
                     ยกเลิก
                 </button>
 
-                <div id="successMessage" class="success-message">
+                <div id="successMessage"
+                    class="success-message">
                     ✅ บันทึกเพลงเรียบร้อยแล้ว
                 </div>
 
             </form>
+
         </div>
 
-    </div>
 
-    <!-- แท็บที่ 2 ค้นหาเพลง -->
-    <div id="searchTab" class="tab-content">
+        <!-- ตารางรายการเพลง -->
 
-        <div class="search-container">
+        <div id="loading" class="loading">
+            กำลังโหลดรายการเพลง...
+        </div>
 
-            <h2>🔍 ค้นหาเพลง</h2>
+        <div class="table-container">
 
-            <p>กรอกเฉพาะช่องที่ต้องการค้นหา ช่องที่เว้นว่างจะไม่ถูกนำไปกรอง</p>
-
-            <div class="search-grid">
-
-                <div class="search-group">
-                    <label for="searchSong">ชื่อเพลง</label>
-                    <input type="text" id="searchSong"
-                        placeholder="ค้นหาชื่อเพลง...">
-                </div>
-
-                <div class="search-group">
-                    <label for="searchArtist">ชื่อศิลปิน</label>
-                    <input type="text" id="searchArtist"
-                        placeholder="ค้นหาชื่อศิลปิน...">
-                </div>
-
-                <div class="search-group">
-                    <label for="searchAddedBy">ชื่อผู้เพิ่มเพลง</label>
-                    <input type="text" id="searchAddedBy"
-                        placeholder="ค้นหาชื่อผู้เพิ่มเพลง...">
-                </div>
-
-                <div class="search-group">
-                    <label for="searchDateFrom">วันที่เริ่มต้น</label>
-                    <input type="date" id="searchDateFrom">
-                </div>
-
-                <div class="search-group">
-                    <label for="searchDateTo">วันที่สิ้นสุด</label>
-                    <input type="date" id="searchDateTo">
-                </div>
-
-            </div>
-
-            <div class="search-actions">
-                <button type="button" class="clear-search-button"
-                    onclick="clearSearch()">
-                    🧹 ล้างการค้นหา
+            <div class="table-header">
+                <h2>📋 รายการเพลงทั้งหมด</h2>
+                <button onclick="loadPlaylist()">
+                    🔄 รีเฟรชข้อมูล
                 </button>
             </div>
 
-            <div class="search-info" id="searchResultCount">
-                พบข้อมูลทั้งหมด 0 รายการ
+            <table>
+
+                <thead>
+                    <tr>
+                        <th style="width:5%">ID</th>
+                        <th style="width:7%">อันดับ</th>
+                        <th style="width:12%">ชื่อเพลง</th>
+                        <th style="width:10%">ศิลปิน</th>
+                        <th style="width:20%">วิดีโอ YouTube</th>
+                        <th style="width:9%">YouTube ID</th>
+                        <th style="width:9%">ผู้เพิ่มเพลง</th>
+                        <th style="width:10%">วันที่เพิ่ม</th>
+                        <th style="width:8%">สถานะ</th>
+                        <th style="width:10%">จัดการ</th>
+                    </tr>
+                </thead>
+
+                <tbody id="playlistBody"></tbody>
+
+            </table>
+
+            <div id="emptyMessage"
+                class="empty"
+                style="display:none;">
+                ยังไม่มีรายการเพลงในระบบ
             </div>
 
         </div>
 
     </div>
 
-    <!-- ตารางรายการเพลง -->
-    <div id="loading" class="loading">
-        กำลังโหลดรายการเพลง...
-    </div>
 
-    <div class="table-container">
+    <!-- =================================
+         แท็บที่ 2 หน้าเล่นเพลง
+    ================================== -->
 
-        <div class="table-header">
-            <h2>📋 รายการเพลงทั้งหมด</h2>
-            <button onclick="loadPlaylist()">🔄 รีเฟรชข้อมูล</button>
-        </div>
+    <div id="playerTab" class="tab-content">
 
-        <table>
-            <thead>
-                <tr>
-                    <th style="width:5%">ID</th>
-                    <th style="width:12%">ชื่อเพลง</th>
-                    <th style="width:10%">ศิลปิน</th>
-                    <th style="width:22%">วิดีโอ YouTube</th>
-                    <th style="width:9%">YouTube ID</th>
-                    <th style="width:9%">ผู้เพิ่มเพลง</th>
-                    <th style="width:11%">วันที่เพิ่ม</th>
-                    <th style="width:8%">สถานะ</th>
-                    <th style="width:14%">จัดการ</th>
-                </tr>
-            </thead>
+        <div class="player-container">
 
-            <tbody id="playlistBody"></tbody>
-        </table>
+            <h2>🎬 เล่นเพลงตามอันดับ</h2>
 
-        <div id="emptyMessage" class="empty" style="display:none;">
-            ยังไม่มีรายการเพลงในระบบ
+            <div id="currentSongInfo"
+                class="current-song-info">
+                เลือกเพลงที่ต้องการเล่น
+            </div>
+
+            <div class="main-player">
+
+                <iframe
+                    id="mainYoutubePlayer"
+                    src=""
+                    title="YouTube Music Player"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+            <h3>🎵 รายการเพลงทั้งหมด</h3>
+
+            <div id="playerPlaylist"
+                class="player-playlist">
+
+                กำลังโหลดรายการเพลง...
+
+            </div>
+
         </div>
 
     </div>
 
 </div>
+
 
 <script>
 
@@ -1021,8 +1017,7 @@ const SUPABASE_KEY =
 const TABLE_NAME = "playlist";
 
 let editingID = null;
-let searchTimer = null;
-let activeSearchQuery = "";
+let selectedSongID = null;
 
 
 // ======================================
@@ -1032,17 +1027,23 @@ let activeSearchQuery = "";
 function switchTab(tab) {
 
     document.getElementById("manageTab").classList.remove("active");
-    document.getElementById("searchTab").classList.remove("active");
+    document.getElementById("playerTab").classList.remove("active");
 
     document.getElementById("tabManage").classList.remove("active");
-    document.getElementById("tabSearch").classList.remove("active");
+    document.getElementById("tabPlayer").classList.remove("active");
 
     if (tab === "manage") {
+
         document.getElementById("manageTab").classList.add("active");
         document.getElementById("tabManage").classList.add("active");
+
     } else {
-        document.getElementById("searchTab").classList.add("active");
-        document.getElementById("tabSearch").classList.add("active");
+
+        document.getElementById("playerTab").classList.add("active");
+        document.getElementById("tabPlayer").classList.add("active");
+
+        loadPlayerPlaylist();
+
     }
 
 }
@@ -1053,9 +1054,13 @@ function switchTab(tab) {
 // ======================================
 
 function showError(message) {
+
     const panel = document.getElementById("errorPanel");
+
     document.getElementById("errorMessage").textContent = message;
+
     panel.style.display = "block";
+
 }
 
 
@@ -1064,7 +1069,9 @@ function showError(message) {
 // ======================================
 
 function hideError() {
+
     document.getElementById("errorPanel").style.display = "none";
+
 }
 
 
@@ -1073,7 +1080,9 @@ function hideError() {
 // ======================================
 
 function escapeHTML(value) {
+
     return String(value ?? "").replace(/[&<>"']/g, function(char) {
+
         return {
             "&": "&amp;",
             "<": "&lt;",
@@ -1081,7 +1090,9 @@ function escapeHTML(value) {
             '"': "&quot;",
             "'": "&#039;"
         }[char];
+
     });
+
 }
 
 
@@ -1096,17 +1107,30 @@ function getYoutubeID(url, savedID) {
     }
 
     try {
+
         const parsed = new URL(url);
+
         let id = "";
 
-        if (parsed.hostname.includes("youtu.be")) {
-            id = parsed.pathname.substring(1);
+        if (
+            parsed.hostname === "youtu.be" ||
+            parsed.hostname === "www.youtu.be"
+        ) {
+
+            id = parsed.pathname.substring(1).split("/")[0];
+
         } else {
+
             id = parsed.searchParams.get("v") || "";
 
             if (!id && parsed.pathname.includes("/embed/")) {
                 id = parsed.pathname.split("/embed/")[1].split("/")[0];
             }
+
+            if (!id && parsed.pathname.includes("/shorts/")) {
+                id = parsed.pathname.split("/shorts/")[1].split("/")[0];
+            }
+
         }
 
         if (/^[a-zA-Z0-9_-]{11}$/.test(id)) {
@@ -1114,118 +1138,12 @@ function getYoutubeID(url, savedID) {
         }
 
     } catch (error) {
+
         return "";
+
     }
 
     return "";
-}
-
-
-// ======================================
-// สร้างเงื่อนไขค้นหาจากช่องค้นหา
-// ======================================
-
-function buildSearchQuery() {
-
-    const params = new URLSearchParams();
-
-    params.set("select", "*");
-    params.set("order", "id.asc");
-
-    const song = document.getElementById("searchSong").value.trim();
-    const artist = document.getElementById("searchArtist").value.trim();
-    const addedBy = document.getElementById("searchAddedBy").value.trim();
-
-    const dateFrom = document.getElementById("searchDateFrom").value;
-    const dateTo = document.getElementById("searchDateTo").value;
-
-    if (song !== "") {
-        params.set("song_name", `ilike.*${song}*`);
-    }
-
-    if (artist !== "") {
-        params.set("artist", `ilike.*${artist}*`);
-    }
-
-    if (addedBy !== "") {
-        params.set("added_by", `ilike.*${addedBy}*`);
-    }
-
-    if (dateFrom !== "" && dateTo !== "") {
-
-        const nextDay = new Date(dateTo + "T00:00:00");
-        nextDay.setDate(nextDay.getDate() + 1);
-
-        const nextDate = [
-            nextDay.getFullYear(),
-            String(nextDay.getMonth() + 1).padStart(2, "0"),
-            String(nextDay.getDate()).padStart(2, "0")
-        ].join("-");
-
-        params.set(
-            "and",
-            `(created_at.gte.${dateFrom}T00:00:00,created_at.lt.${nextDate}T00:00:00)`
-        );
-
-    } else if (dateFrom !== "") {
-
-        params.set("created_at", `gte.${dateFrom}T00:00:00`);
-
-    } else if (dateTo !== "") {
-
-        const nextDay = new Date(dateTo + "T00:00:00");
-        nextDay.setDate(nextDay.getDate() + 1);
-
-        const nextDate = [
-            nextDay.getFullYear(),
-            String(nextDay.getMonth() + 1).padStart(2, "0"),
-            String(nextDay.getDate()).padStart(2, "0")
-        ].join("-");
-
-        params.set("created_at", `lt.${nextDate}T00:00:00`);
-
-    }
-
-    return params.toString();
-}
-
-
-// ======================================
-// เริ่มค้นหาเมื่อหยุดพิมพ์ 0.3 วินาที
-// ======================================
-
-function debounceSearch() {
-
-    clearTimeout(searchTimer);
-
-    searchTimer = setTimeout(function() {
-
-        activeSearchQuery = buildSearchQuery();
-
-        loadPlaylist(activeSearchQuery);
-
-    }, 300);
-
-}
-
-
-// ======================================
-// ล้างการค้นหา
-// ======================================
-
-function clearSearch() {
-
-    document.getElementById("searchSong").value = "";
-    document.getElementById("searchArtist").value = "";
-    document.getElementById("searchAddedBy").value = "";
-    document.getElementById("searchDateFrom").value = "";
-    document.getElementById("searchDateTo").value = "";
-
-    clearTimeout(searchTimer);
-
-    activeSearchQuery = "";
-
-    loadPlaylist("");
 
 }
 
@@ -1234,26 +1152,24 @@ function clearSearch() {
 // โหลดข้อมูลจาก SUPABASE
 // ======================================
 
-async function loadPlaylist(queryString = activeSearchQuery) {
+async function loadPlaylist() {
 
     const loading = document.getElementById("loading");
     const tbody = document.getElementById("playlistBody");
     const emptyMessage = document.getElementById("emptyMessage");
 
     loading.style.display = "block";
+
     tbody.innerHTML = "";
+
     emptyMessage.style.display = "none";
 
     hideError();
 
-    activeSearchQuery = queryString;
-
     try {
 
-        const query = queryString || "select=*&order=id.asc";
-
         const response = await fetch(
-            `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?${query}`,
+            `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=*&order=rank.asc.nullslast,id.asc`,
             {
                 method: "GET",
                 headers: {
@@ -1265,8 +1181,15 @@ async function loadPlaylist(queryString = activeSearchQuery) {
         );
 
         if (!response.ok) {
+
             const errorData = await response.json();
-            throw new Error(errorData.message || errorData.details || `HTTP Error: ${response.status}`);
+
+            throw new Error(
+                errorData.message ||
+                errorData.details ||
+                `HTTP Error: ${response.status}`
+            );
+
         }
 
         const data = await response.json();
@@ -1275,15 +1198,14 @@ async function loadPlaylist(queryString = activeSearchQuery) {
             throw new Error("รูปแบบข้อมูลที่ได้รับไม่ถูกต้อง");
         }
 
-        document.getElementById("searchResultCount").textContent =
-            `พบข้อมูลทั้งหมด ${data.length} รายการ`;
-
         if (data.length === 0) {
 
-            emptyMessage.textContent = "ไม่พบเพลงที่ตรงกับเงื่อนไขการค้นหา";
+            emptyMessage.textContent = "ยังไม่มีรายการเพลงในระบบ";
+
             emptyMessage.style.display = "block";
 
             return;
+
         }
 
         data.forEach(song => {
@@ -1319,35 +1241,59 @@ async function loadPlaylist(queryString = activeSearchQuery) {
 
             tr.innerHTML = `
 
-                <td data-label="ID">${escapeHTML(song.id)}</td>
+                <td data-label="ID">
+                    ${escapeHTML(song.id)}
+                </td>
 
-                <td data-label="ชื่อเพลง">${escapeHTML(song.song_name)}</td>
+                <td data-label="อันดับ">
+                    ${escapeHTML(song.rank ?? "-")}
+                </td>
 
-                <td data-label="ศิลปิน">${escapeHTML(song.artist || "-")}</td>
+                <td data-label="ชื่อเพลง">
+                    ${escapeHTML(song.song_name)}
+                </td>
+
+                <td data-label="ศิลปิน">
+                    ${escapeHTML(song.artist || "-")}
+                </td>
 
                 <td data-label="วิดีโอ YouTube">
+
                     ${videoHTML}
+
                     <a class="song-link"
                        href="${youtubeID ? `https://www.youtube.com/watch?v=${youtubeID}` : "#"}"
                        target="_blank"
                        rel="noopener noreferrer">
+
                         เปิดเพลงบน YouTube
+
                     </a>
+
                 </td>
 
-                <td data-label="YouTube ID">${escapeHTML(song.youtube_id || "-")}</td>
+                <td data-label="YouTube ID">
+                    ${escapeHTML(song.youtube_id || "-")}
+                </td>
 
-                <td data-label="ผู้เพิ่มเพลง">${escapeHTML(song.added_by || "-")}</td>
+                <td data-label="ผู้เพิ่มเพลง">
+                    ${escapeHTML(song.added_by || "-")}
+                </td>
 
-                <td data-label="วันที่เพิ่ม">${escapeHTML(date)}</td>
+                <td data-label="วันที่เพิ่ม">
+                    ${escapeHTML(date)}
+                </td>
 
                 <td data-label="สถานะ">
+
                     <span class="${statusClass}">
                         ${escapeHTML(currentStatus)}
                     </span>
+
                 </td>
 
                 <td data-label="จัดการ">
+
                     <div class="action-buttons">
 
                         <button class="edit-button"
@@ -1356,7 +1302,7 @@ async function loadPlaylist(queryString = activeSearchQuery) {
                         </button>
 
                         <button class="status-button"
-                            onclick="changeStatus(${Number(song.id)}, '${escapeHTML(currentStatus)}')">
+                            onclick="changeStatus(${Number(song.id)}, '${currentStatus}')">
                             🔄 เปลี่ยนสถานะ
                         </button>
 
@@ -1366,7 +1312,9 @@ async function loadPlaylist(queryString = activeSearchQuery) {
                         </button>
 
                     </div>
+
                 </td>
+
             `;
 
             tbody.appendChild(tr);
@@ -1376,6 +1324,7 @@ async function loadPlaylist(queryString = activeSearchQuery) {
     } catch (error) {
 
         console.error("Supabase Error:", error);
+
         showError(error.message);
 
     } finally {
@@ -1388,7 +1337,196 @@ async function loadPlaylist(queryString = activeSearchQuery) {
 
 
 // ======================================
-// เปิดฟอร์มแก้ไขพร้อมข้อมูลเดิม
+// โหลดรายการเพลงสำหรับหน้าเล่นเพลง
+// ======================================
+
+async function loadPlayerPlaylist() {
+
+    const playlist = document.getElementById("playerPlaylist");
+
+    playlist.innerHTML = "กำลังโหลดรายการเพลง...";
+
+    try {
+
+        const response = await fetch(
+            `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?select=*&status=eq.${encodeURIComponent("แสดง")}&order=rank.asc.nullslast,id.asc`,
+            {
+                method: "GET",
+                headers: {
+                    "apikey": SUPABASE_KEY,
+                    "Authorization": `Bearer ${SUPABASE_KEY}`,
+                    "Content-Type": "application/json"
+                }
+            }
+        );
+
+        if (!response.ok) {
+
+            const errorData = await response.json();
+
+            throw new Error(
+                errorData.message ||
+                errorData.details ||
+                "โหลดรายการเพลงไม่สำเร็จ"
+            );
+
+        }
+
+        const data = await response.json();
+
+        playlist.innerHTML = "";
+
+        const playableSongs = data.filter(song =>
+            getYoutubeID(song.youtube_url, song.youtube_id)
+        );
+
+        if (playableSongs.length === 0) {
+
+            playlist.innerHTML = `
+                <div class="player-empty">
+                    ยังไม่มีเพลงที่เปิดแสดง
+                </div>
+            `;
+
+            document.getElementById("mainYoutubePlayer").src = "";
+
+            document.getElementById("currentSongInfo").textContent =
+                "ยังไม่มีเพลงให้เล่น";
+
+            selectedSongID = null;
+
+            return;
+
+        }
+
+        playableSongs.forEach((song, index) => {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+
+            button.className = "player-song";
+
+            const rank = song.rank ?? "-";
+
+            button.innerHTML = `
+
+                <span class="player-rank">
+                    ${escapeHTML(rank)}
+                </span>
+
+                <span class="player-song-info">
+
+                    <strong>
+                        ${escapeHTML(song.song_name)}
+                    </strong>
+
+                    <small>
+                        ${escapeHTML(song.artist || "ไม่ระบุศิลปิน")}
+                    </small>
+
+                </span>
+
+                <span>▶️</span>
+
+            `;
+
+            button.addEventListener("click", function() {
+
+                playSelectedSong(song, button);
+
+            });
+
+            playlist.appendChild(button);
+
+        });
+
+        // ถ้าเพลงที่เลือกยังอยู่ ให้เลือกเพลงเดิม
+        const selectedSong = playableSongs.find(song =>
+            String(song.id) === String(selectedSongID)
+        );
+
+        if (selectedSong) {
+
+            const selectedIndex = playableSongs.indexOf(selectedSong);
+
+            playSelectedSong(
+                selectedSong,
+                playlist.children[selectedIndex]
+            );
+
+        } else {
+
+            // ถ้ายังไม่ได้เลือก ให้เล่นเพลงอันดับแรก
+
+            playSelectedSong(
+                playableSongs[0],
+                playlist.children[0]
+            );
+
+        }
+
+    } catch (error) {
+
+        console.error("Player Error:", error);
+
+        playlist.innerHTML = `
+            <div class="player-empty">
+                ไม่สามารถโหลดรายการเพลงได้
+            </div>
+        `;
+
+        showError(error.message);
+
+    }
+
+}
+
+
+// ======================================
+// เล่นเพลงที่เลือก
+// ======================================
+
+function playSelectedSong(song, button) {
+
+    const youtubeID = getYoutubeID(
+        song.youtube_url,
+        song.youtube_id
+    );
+
+    if (!youtubeID) {
+
+        showError("ไม่พบ YouTube ID ของเพลงนี้");
+
+        return;
+
+    }
+
+    selectedSongID = song.id;
+
+    document.getElementById("mainYoutubePlayer").src =
+        `https://www.youtube-nocookie.com/embed/${youtubeID}?autoplay=1`;
+
+    document.getElementById("currentSongInfo").textContent =
+        `🎵 อันดับ ${song.rank ?? "-"} : ${song.song_name} - ${song.artist || "ไม่ระบุศิลปิน"}`;
+
+    document.querySelectorAll(".player-song").forEach(item => {
+
+        item.classList.remove("active");
+
+    });
+
+    if (button) {
+
+        button.classList.add("active");
+
+    }
+
+}
+
+
+// ======================================
+// เปิดฟอร์มแก้ไขเพลง
 // ======================================
 
 async function editSong(id) {
@@ -1410,32 +1548,59 @@ async function editSong(id) {
         );
 
         if (!response.ok) {
+
             const errorData = await response.json();
-            throw new Error(errorData.message || "ไม่สามารถโหลดข้อมูลเพลงได้");
+
+            throw new Error(
+                errorData.message || "ไม่สามารถโหลดข้อมูลเพลงได้"
+            );
+
         }
 
         const data = await response.json();
 
         if (!data || data.length === 0) {
+
             throw new Error("ไม่พบข้อมูลเพลงที่ต้องการแก้ไข");
+
         }
 
         const song = data[0];
 
         editingID = id;
 
-        document.getElementById("song_name").value = song.song_name || "";
-        document.getElementById("artist").value = song.artist || "";
-        document.getElementById("youtube_url").value = song.youtube_url || "";
-        document.getElementById("added_by").value = song.added_by || "";
+        document.getElementById("song_name").value =
+            song.song_name || "";
 
-        document.getElementById("formTitle").textContent = "✏️ แก้ไขข้อมูลเพลง";
-        document.getElementById("saveButton").textContent = "💾 บันทึกการแก้ไข";
-        document.getElementById("cancelEditButton").style.display = "inline-block";
+        document.getElementById("artist").value =
+            song.artist || "";
+
+        document.getElementById("rank").value =
+            song.rank ?? 1;
+
+        document.getElementById("youtube_url").value =
+            song.youtube_url || "";
+
+        document.getElementById("added_by").value =
+            song.added_by || "";
+
+        document.getElementById("formTitle").textContent =
+            "✏️ แก้ไขข้อมูลเพลง";
+
+        document.getElementById("saveButton").textContent =
+            "💾 บันทึกการแก้ไข";
+
+        document.getElementById("cancelEditButton").style.display =
+            "inline-block";
 
         document.getElementById("song_name_error").textContent = "";
+
         document.getElementById("youtube_url_error").textContent = "";
-        document.getElementById("successMessage").style.display = "none";
+
+        document.getElementById("rank_error").textContent = "";
+
+        document.getElementById("successMessage").style.display =
+            "none";
 
         switchTab("manage");
 
@@ -1447,6 +1612,7 @@ async function editSong(id) {
     } catch (error) {
 
         console.error("Edit Error:", error);
+
         showError(error.message);
 
     }
@@ -1464,13 +1630,25 @@ function cancelEdit() {
 
     document.getElementById("playlistForm").reset();
 
-    document.getElementById("formTitle").textContent = "➕ เพิ่มเพลงใหม่";
-    document.getElementById("saveButton").textContent = "💾 บันทึกเพลง";
-    document.getElementById("cancelEditButton").style.display = "none";
+    document.getElementById("rank").value = 1;
+
+    document.getElementById("formTitle").textContent =
+        "➕ เพิ่มเพลงใหม่";
+
+    document.getElementById("saveButton").textContent =
+        "💾 บันทึกเพลง";
+
+    document.getElementById("cancelEditButton").style.display =
+        "none";
 
     document.getElementById("song_name_error").textContent = "";
+
     document.getElementById("youtube_url_error").textContent = "";
-    document.getElementById("successMessage").style.display = "none";
+
+    document.getElementById("rank_error").textContent = "";
+
+    document.getElementById("successMessage").style.display =
+        "none";
 
     hideError();
 
@@ -1483,7 +1661,9 @@ function cancelEdit() {
 
 async function changeStatus(id, currentStatus) {
 
-    const newStatus = currentStatus === "แสดง" ? "ซ่อน" : "แสดง";
+    const newStatus = currentStatus === "แสดง"
+        ? "ซ่อน"
+        : "แสดง";
 
     const confirmed = confirm(
         `ต้องการเปลี่ยนสถานะเป็น "${newStatus}" ใช่หรือไม่?`
@@ -1512,15 +1692,25 @@ async function changeStatus(id, currentStatus) {
         );
 
         if (!response.ok) {
+
             const errorData = await response.json();
-            throw new Error(errorData.message || errorData.details || "ไม่สามารถเปลี่ยนสถานะได้");
+
+            throw new Error(
+                errorData.message ||
+                errorData.details ||
+                "ไม่สามารถเปลี่ยนสถานะได้"
+            );
+
         }
 
         await loadPlaylist();
 
+        await loadPlayerPlaylist();
+
     } catch (error) {
 
         console.error("Status Error:", error);
+
         showError("เปลี่ยนสถานะไม่สำเร็จ: " + error.message);
 
     }
@@ -1558,19 +1748,37 @@ async function deleteSong(id) {
         );
 
         if (!response.ok) {
+
             const errorData = await response.json();
-            throw new Error(errorData.message || errorData.details || "ไม่สามารถลบข้อมูลได้");
+
+            throw new Error(
+                errorData.message ||
+                errorData.details ||
+                "ไม่สามารถลบข้อมูลได้"
+            );
+
         }
 
         if (String(editingID) === String(id)) {
+
             cancelEdit();
+
+        }
+
+        if (String(selectedSongID) === String(id)) {
+
+            selectedSongID = null;
+
         }
 
         await loadPlaylist();
 
+        await loadPlayerPlaylist();
+
     } catch (error) {
 
         console.error("Delete Error:", error);
+
         showError("ลบข้อมูลไม่สำเร็จ: " + error.message);
 
     }
@@ -1582,156 +1790,226 @@ async function deleteSong(id) {
 // ตรวจสอบและบันทึกเพลงใหม่ / แก้ไขเพลง
 // ======================================
 
-document.getElementById("playlistForm").addEventListener("submit", async function(event) {
+document.getElementById("playlistForm").addEventListener(
+    "submit",
+    async function(event) {
 
-    event.preventDefault();
+        event.preventDefault();
 
-    const songName = document.getElementById("song_name").value.trim();
-    const artist = document.getElementById("artist").value.trim();
-    const youtubeURL = document.getElementById("youtube_url").value.trim();
-    const addedBy = document.getElementById("added_by").value.trim();
+        const songName =
+            document.getElementById("song_name").value.trim();
 
-    const songError = document.getElementById("song_name_error");
-    const urlError = document.getElementById("youtube_url_error");
+        const artist =
+            document.getElementById("artist").value.trim();
 
-    const saveButton = document.getElementById("saveButton");
-    const successMessage = document.getElementById("successMessage");
+        const youtubeURL =
+            document.getElementById("youtube_url").value.trim();
 
-    songError.textContent = "";
-    urlError.textContent = "";
-    successMessage.style.display = "none";
+        const addedBy =
+            document.getElementById("added_by").value.trim();
 
-    hideError();
+        const rank =
+            Number(document.getElementById("rank").value);
 
-    let valid = true;
+        const songError =
+            document.getElementById("song_name_error");
 
-    if (songName === "") {
-        songError.textContent = "กรุณากรอกชื่อเพลง";
-        valid = false;
-    }
+        const urlError =
+            document.getElementById("youtube_url_error");
 
-    let youtubeID = "";
+        const rankError =
+            document.getElementById("rank_error");
 
-    if (youtubeURL === "") {
-        urlError.textContent = "กรุณากรอกลิงก์ YouTube";
-        valid = false;
-    } else {
-        youtubeID = getYoutubeID(youtubeURL, "");
+        const saveButton =
+            document.getElementById("saveButton");
 
-        if (!youtubeID) {
-            urlError.textContent = "กรุณากรอกลิงก์ YouTube ที่ถูกต้อง";
+        const successMessage =
+            document.getElementById("successMessage");
+
+        songError.textContent = "";
+
+        urlError.textContent = "";
+
+        rankError.textContent = "";
+
+        successMessage.style.display = "none";
+
+        hideError();
+
+        let valid = true;
+
+        // ตรวจสอบชื่อเพลง
+
+        if (songName === "") {
+
+            songError.textContent = "กรุณากรอกชื่อเพลง";
+
             valid = false;
+
         }
-    }
 
-    if (!valid) return;
+        // ตรวจสอบอันดับเพลง
 
-    saveButton.disabled = true;
-    saveButton.textContent = "กำลังบันทึก...";
+        if (
+            !Number.isInteger(rank) ||
+            rank < 1
+        ) {
 
-    try {
+            rankError.textContent =
+                "กรุณากรอกอันดับเพลงเป็นจำนวนเต็มตั้งแต่ 1 ขึ้นไป";
 
-        const songData = {
-            song_name: songName,
-            artist: artist || null,
-            youtube_url: youtubeURL,
-            youtube_id: youtubeID,
-            added_by: addedBy || null
-        };
+            valid = false;
 
-        let response;
+        }
 
-        if (editingID !== null) {
+        // ตรวจสอบ YouTube URL
 
-            response = await fetch(
-                `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${encodeURIComponent(editingID)}`,
-                {
-                    method: "PATCH",
-                    headers: {
-                        "apikey": SUPABASE_KEY,
-                        "Authorization": `Bearer ${SUPABASE_KEY}`,
-                        "Content-Type": "application/json",
-                        "Prefer": "return=minimal"
-                    },
-                    body: JSON.stringify(songData)
-                }
-            );
+        let youtubeID = "";
+
+        if (youtubeURL === "") {
+
+            urlError.textContent = "กรุณากรอกลิงก์ YouTube";
+
+            valid = false;
 
         } else {
 
-            songData.status = "แสดง";
+            youtubeID = getYoutubeID(youtubeURL, "");
 
-            response = await fetch(
-                `${SUPABASE_URL}/rest/v1/${TABLE_NAME}`,
-                {
-                    method: "POST",
-                    headers: {
-                        "apikey": SUPABASE_KEY,
-                        "Authorization": `Bearer ${SUPABASE_KEY}`,
-                        "Content-Type": "application/json",
-                        "Prefer": "return=minimal"
-                    },
-                    body: JSON.stringify(songData)
-                }
-            );
+            if (!youtubeID) {
+
+                urlError.textContent =
+                    "กรุณากรอกลิงก์ YouTube ที่ถูกต้อง";
+
+                valid = false;
+
+            }
 
         }
 
-        if (!response.ok) {
-            const errorData = await response.json();
-            throw new Error(errorData.message || errorData.details || `HTTP Error: ${response.status}`);
+        if (!valid) return;
+
+        saveButton.disabled = true;
+
+        saveButton.textContent = "กำลังบันทึก...";
+
+        try {
+
+            const songData = {
+
+                song_name: songName,
+
+                artist: artist || null,
+
+                youtube_url: youtubeURL,
+
+                youtube_id: youtubeID,
+
+                added_by: addedBy || null,
+
+                rank: rank
+
+            };
+
+            let response;
+
+            if (editingID !== null) {
+
+                // แก้ไขเพลงเดิม
+
+                response = await fetch(
+                    `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${encodeURIComponent(editingID)}`,
+                    {
+                        method: "PATCH",
+                        headers: {
+                            "apikey": SUPABASE_KEY,
+                            "Authorization": `Bearer ${SUPABASE_KEY}`,
+                            "Content-Type": "application/json",
+                            "Prefer": "return=minimal"
+                        },
+                        body: JSON.stringify(songData)
+                    }
+                );
+
+            } else {
+
+                // เพิ่มเพลงใหม่
+
+                songData.status = "แสดง";
+
+                response = await fetch(
+                    `${SUPABASE_URL}/rest/v1/${TABLE_NAME}`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "apikey": SUPABASE_KEY,
+                            "Authorization": `Bearer ${SUPABASE_KEY}`,
+                            "Content-Type": "application/json",
+                            "Prefer": "return=minimal"
+                        },
+                        body: JSON.stringify(songData)
+                    }
+                );
+
+            }
+
+            if (!response.ok) {
+
+                const errorData = await response.json();
+
+                throw new Error(
+                    errorData.message ||
+                    errorData.details ||
+                    `HTTP Error: ${response.status}`
+                );
+
+            }
+
+            const wasEditing = editingID !== null;
+
+            editingID = null;
+
+            document.getElementById("playlistForm").reset();
+
+            document.getElementById("rank").value = 1;
+
+            document.getElementById("formTitle").textContent =
+                "➕ เพิ่มเพลงใหม่";
+
+            document.getElementById("saveButton").textContent =
+                "💾 บันทึกเพลง";
+
+            document.getElementById("cancelEditButton").style.display =
+                "none";
+
+            await loadPlaylist();
+
+            await loadPlayerPlaylist();
+
+            successMessage.textContent = wasEditing
+                ? "✅ แก้ไขข้อมูลเพลงเรียบร้อยแล้ว"
+                : "✅ บันทึกเพลงเรียบร้อยแล้ว";
+
+            successMessage.style.display = "block";
+
+        } catch (error) {
+
+            console.error("Save Error:", error);
+
+            showError("ไม่สามารถบันทึกข้อมูลได้: " + error.message);
+
+        } finally {
+
+            saveButton.disabled = false;
+
+            saveButton.textContent = editingID !== null
+                ? "💾 บันทึกการแก้ไข"
+                : "💾 บันทึกเพลง";
+
         }
-
-        const wasEditing = editingID !== null;
-
-        editingID = null;
-        document.getElementById("playlistForm").reset();
-
-        document.getElementById("formTitle").textContent = "➕ เพิ่มเพลงใหม่";
-        document.getElementById("cancelEditButton").style.display = "none";
-
-        await loadPlaylist();
-
-        successMessage.textContent = wasEditing
-            ? "✅ แก้ไขข้อมูลเพลงเรียบร้อยแล้ว"
-            : "✅ บันทึกเพลงเรียบร้อยแล้ว";
-
-        successMessage.style.display = "block";
-
-    } catch (error) {
-
-        console.error("Save Error:", error);
-        showError("ไม่สามารถบันทึกข้อมูลได้: " + error.message);
-
-    } finally {
-
-        saveButton.disabled = false;
-
-        saveButton.textContent = editingID !== null
-            ? "💾 บันทึกการแก้ไข"
-            : "💾 บันทึกเพลง";
 
     }
-
-});
-
-
-// ======================================
-// ตรวจจับการพิมพ์ในช่องค้นหา
-// ======================================
-
-[
-    "searchSong",
-    "searchArtist",
-    "searchAddedBy",
-    "searchDateFrom",
-    "searchDateTo"
-].forEach(function(id) {
-
-    document.getElementById(id).addEventListener("input", debounceSearch);
-    document.getElementById(id).addEventListener("change", debounceSearch);
-
-});
+);
 
 
 // ======================================
@@ -1739,7 +2017,9 @@ document.getElementById("playlistForm").addEventListener("submit", async functio
 // ======================================
 
 document.addEventListener("DOMContentLoaded", function() {
-    loadPlaylist("");
+
+    loadPlaylist();
+
 });
 
 </script>
