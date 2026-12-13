@@ -16,12 +16,14 @@ body {
     font-family: Arial, Tahoma, sans-serif;
     background: #f3f6fb;
     color: #1e293b;
+    overflow-x: hidden;
 }
 
 .container {
     width: 100%;
     max-width: 1100px;
     margin: auto;
+    min-width: 0;
 }
 
 .header {
@@ -51,6 +53,7 @@ body {
     border-radius: 12px;
     margin-bottom: 20px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    min-width: 0;
 }
 
 .form-card h2 {
@@ -61,6 +64,7 @@ body {
 
 .form-group {
     margin-bottom: 15px;
+    min-width: 0;
 }
 
 .form-group label {
@@ -73,6 +77,7 @@ body {
 .form-group input,
 .form-group select {
     width: 100%;
+    max-width: 100%;
     padding: 12px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
@@ -143,6 +148,7 @@ body {
     gap: 8px;
     margin-bottom: 18px;
     border-bottom: 2px solid #dbeafe;
+    min-width: 0;
 }
 
 .tab-button {
@@ -162,6 +168,7 @@ body {
 
 .tab-content {
     display: none;
+    min-width: 0;
 }
 
 .tab-content.active {
@@ -176,6 +183,7 @@ body {
     border-radius: 12px;
     margin-bottom: 20px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    min-width: 0;
 }
 
 .search-card h2 {
@@ -185,7 +193,7 @@ body {
 
 .search-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
 }
 
@@ -218,6 +226,7 @@ body {
     white-space: pre-wrap;
     font-size: 12px;
     margin-bottom: 0;
+    overflow-wrap: anywhere;
 }
 
 mark {
@@ -273,13 +282,16 @@ button:hover {
     background: #1d4ed8;
 }
 
+/* TABLE */
+
 .table-card {
     background: white;
     border-radius: 12px;
     padding: 15px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.05);
     width: 100%;
-    overflow-x: auto;
+    min-width: 0;
+    overflow-x: hidden;
 }
 
 table {
@@ -393,34 +405,250 @@ th:nth-child(6), td:nth-child(6) { width: 28%; }
     margin-top: 20px;
 }
 
-@media (max-width: 600px) {
-    body { padding: 10px; }
+/* ==================================
+   RESPONSIVE: หน้าจอแคบกว่า 700px
+   เปลี่ยนตารางเป็นการ์ด
+================================== */
 
-    .header { padding: 18px; }
+@media (max-width: 700px) {
 
-    .header h1 { font-size: 20px; }
+    body {
+        padding: 12px;
+        overflow-x: hidden;
+    }
 
-    .table-card { padding: 5px; }
+    .container {
+        width: 100%;
+        max-width: 100%;
+    }
 
-    table { min-width: 750px; }
+    .header {
+        padding: 18px;
+        border-radius: 12px;
+    }
 
-    th, td {
-        padding: 10px 4px;
-        font-size: 11px;
+    .header h1 {
+        font-size: 21px;
+        line-height: 1.4;
+    }
+
+    .header p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .form-card,
+    .search-card {
+        padding: 15px;
+    }
+
+    .form-card h2,
+    .search-card h2 {
+        font-size: 18px;
+    }
+
+    .tabs {
+        gap: 5px;
+    }
+
+    .tab-button {
+        flex: 1;
+        min-width: 0;
+        padding: 12px 5px;
+        font-size: 13px;
+    }
+
+    .search-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
+    }
+
+    .info {
+        align-items: stretch;
+    }
+
+    .info button {
+        width: 100%;
+    }
+
+    /* ซ่อนหัวตาราง */
+
+    .table-card {
+        padding: 10px;
+        overflow: hidden;
+    }
+
+    table,
+    #borrowTable,
+    #searchTable {
+        display: block;
+        width: 100%;
+        min-width: 0 !important;
+        table-layout: auto;
+    }
+
+    table thead {
+        display: none;
+    }
+
+    table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    /* หนึ่งแถว = หนึ่งการ์ด */
+
+    table tbody tr {
+        display: block;
+        width: 100%;
+        margin-bottom: 14px;
+        padding: 12px;
+        background: #ffffff;
+        border: 1px solid #dbeafe;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    table tbody tr:last-child {
+        margin-bottom: 0;
+    }
+
+    /* ข้อมูลภายในแต่ละการ์ด */
+
+    table tbody td {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100% !important;
+        padding: 9px 2px;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 14px;
+        line-height: 1.5;
+        text-align: right;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    table tbody td::before {
+        content: attr(data-label);
+        flex: 0 0 85px;
+        font-weight: bold;
+        color: #475569;
+        text-align: left;
+    }
+
+    /* ซ่อน ID เพื่อให้การ์ดกระชับ */
+
+    table tbody td:first-child {
+        display: none;
+    }
+
+    /* ช่องปุ่มจัดการ */
+
+    table tbody td:last-child {
+        display: block;
+        padding-top: 13px;
+        border-bottom: none;
+    }
+
+    table tbody td:last-child::before {
+        display: block;
+        margin-bottom: 10px;
+        content: "จัดการรายการ";
+    }
+
+    .action-buttons {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+        width: 100%;
+    }
+
+    .action-buttons button {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 8px 4px;
+        font-size: 12px;
+        line-height: 1.3;
+        white-space: normal;
+        border-radius: 8px;
     }
 
     .badge {
-        font-size: 10px;
-        padding: 4px 5px;
+        font-size: 12px;
+    }
+
+    .empty,
+    .no-results {
+        padding: 25px 10px;
+        font-size: 14px;
+    }
+
+    .query-box {
+        padding: 12px;
+    }
+
+    .query-box pre {
+        font-size: 11px;
+    }
+
+    .footer {
+        padding-bottom: 10px;
+    }
+}
+
+/* หน้าจอแคบมาก เช่น Split View */
+
+@media (max-width: 380px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .header {
+        padding: 14px;
+    }
+
+    .header h1 {
+        font-size: 18px;
+    }
+
+    .form-card,
+    .search-card {
+        padding: 12px;
+    }
+
+    .table-card {
+        padding: 7px;
+    }
+
+    table tbody tr {
+        padding: 9px;
+    }
+
+    table tbody td {
+        font-size: 13px;
+        gap: 7px;
+    }
+
+    table tbody td::before {
+        flex-basis: 75px;
+        font-size: 12px;
+    }
+
+    .action-buttons {
+        gap: 5px;
     }
 
     .action-buttons button {
         font-size: 11px;
-        padding: 6px;
+        padding: 7px 2px;
     }
 
-    .search-grid {
-        grid-template-columns: 1fr;
+    .tab-button {
+        font-size: 12px;
     }
 }
 </style>
@@ -815,7 +1043,6 @@ borrowForm.addEventListener("submit", async function(event) {
 
         await loadData();
 
-        // อัปเดตผลค้นหาด้วย หากกำลังใช้งานอยู่
         if (document.getElementById("searchTab").classList.contains("active")) {
             searchData();
         }
@@ -1198,19 +1425,13 @@ async function searchData() {
 
         params.set("limit", String(PAGE_SIZE));
 
-        // ค้นหาชื่ออุปกรณ์ด้วย ILIKE
-
         if (item) {
             params.set("item", "ilike.*" + item + "*");
         }
 
-        // ค้นหาชื่อผู้ยืมด้วย ILIKE
-
         if (borrower) {
             params.set("borrower", "ilike.*" + borrower + "*");
         }
-
-        // วันที่เริ่มต้น
 
         if (dateFrom) {
 
@@ -1222,9 +1443,6 @@ async function searchData() {
             );
 
         }
-
-        // วันที่สิ้นสุด ใช้วันถัดไปเป็นขอบเขตแบบไม่รวม
-        // เพื่อให้รวมข้อมูลตลอดทั้งวันที่เลือก
 
         if (dateTo) {
 
@@ -1239,20 +1457,14 @@ async function searchData() {
 
         }
 
-        // กรองสถานะ
-
         if (status) {
             params.set("status", "eq." + status);
         }
-
-        // สร้าง URL ที่ส่งไปยังฐานข้อมูล
 
         const requestURL =
             SUPABASE_URL + TABLE_NAME + "?" + params.toString();
 
         queryDisplay.textContent = requestURL;
-
-        // ส่งคำขอค้นหาไปยัง Supabase
 
         const response = await fetch(requestURL, {
 
@@ -1368,21 +1580,21 @@ function renderRecords(data, target, highlight) {
 
         tr.innerHTML = `
 
-            <td>${escapeHTML(record.id)}</td>
+            <td data-label="ID">${escapeHTML(record.id)}</td>
 
-            <td>${itemHTML}</td>
+            <td data-label="อุปกรณ์">${itemHTML}</td>
 
-            <td>${borrowerHTML}</td>
+            <td data-label="ผู้ยืม">${borrowerHTML}</td>
 
-            <td>
+            <td data-label="สถานะ">
                 <span class="${badgeClass}">
                     ${escapeHTML(status)}
                 </span>
             </td>
 
-            <td>${escapeHTML(date)}</td>
+            <td data-label="วันที่ยืม">${escapeHTML(date)}</td>
 
-            <td>
+            <td data-label="จัดการ">
 
                 <div class="action-buttons">
 
