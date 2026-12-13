@@ -13,27 +13,20 @@
 
 :root {
     --color-light-blue: #e3f2fd;
-    --color-blue: #1565c0;
+    --color-light-blue-dark: #bbdefb;
+    --color-blue: #1976d2;
     --color-blue-dark: #0d47a1;
-    --color-red: #e53935;
-    --color-red-dark: #c62828;
-    --color-green: #2e7d32;
-    --color-green-dark: #1b5e20;
+    --color-navy: #102a43;
+
+    --color-primary: #e53935;
+    --color-primary-hover: #c62828;
+
+    --color-secondary: #2e7d32;
+    --color-secondary-hover: #1b5e20;
+
     --color-white: #ffffff;
-
     --color-text: #263238;
-    --color-text-light: #546e7a;
-    --color-border: #d6e4f0;
-    --color-table: #f1f8ff;
-
-    --color-error-bg: #ffebee;
-    --color-error-text: #c62828;
-
-    --color-success-bg: #e8f5e9;
-    --color-success-text: #2e7d32;
-
-    --color-secondary: #78909c;
-    --color-secondary-dark: #546e7a;
+    --color-border: #d6e3ef;
 }
 
 * {
@@ -50,7 +43,7 @@ html, body {
 body {
     padding: 20px;
     font-family: Arial, Tahoma, sans-serif;
-    background: var(--color-white);
+    background: var(--color-navy);
     color: var(--color-text);
 }
 
@@ -67,7 +60,7 @@ body {
 
 button {
     min-height: 44px;
-    background: var(--color-red);
+    background: var(--color-primary);
     color: var(--color-white);
     border: none;
     padding: 10px 18px;
@@ -75,11 +68,10 @@ button {
     cursor: pointer;
     font-size: 14px;
     touch-action: manipulation;
-    font-weight: bold;
 }
 
 button:hover {
-    background: var(--color-red-dark);
+    background: var(--color-primary-hover);
 }
 
 button:disabled {
@@ -88,30 +80,29 @@ button:disabled {
 }
 
 /* =================================
-   หัวเว็บไซต์
+   หัวเว็บไซต์และโลโก้
 ================================= */
 
 .header {
     background: var(--color-blue);
     color: var(--color-white);
-    padding: 22px;
+    padding: 25px;
     border-radius: 14px;
-    text-align: center;
     margin-bottom: 20px;
-    box-shadow: 0 4px 12px rgba(13, 71, 161, 0.15);
-}
 
-.header-content {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 15px;
+    gap: 16px;
     flex-wrap: wrap;
+
+    text-align: left;
+    border: 2px solid var(--color-light-blue-dark);
 }
 
 .header-logo {
+    max-width: 64px;
     max-height: 64px;
-    max-width: 100px;
     width: auto;
     height: auto;
     object-fit: contain;
@@ -137,13 +128,13 @@ button:disabled {
 }
 
 /* =================================
-   กล่องแจ้งเตือน
+   ข้อความแจ้งเตือน
 ================================= */
 
 .error-panel {
     display: none;
-    background: var(--color-error-bg);
-    color: var(--color-error-text);
+    background: #ffebee;
+    color: #c62828;
     border: 1px solid #ef9a9a;
     padding: 15px;
     border-radius: 8px;
@@ -159,11 +150,11 @@ button:disabled {
 .loading {
     text-align: center;
     padding: 30px;
-    color: var(--color-text-light);
+    color: #ffffff;
 }
 
 /* =================================
-   ฟอร์มเพิ่มและแก้ไขเพลง
+   ฟอร์มเพิ่มเพลง
 ================================= */
 
 .form-container {
@@ -171,7 +162,7 @@ button:disabled {
     padding: 20px;
     border-radius: 12px;
     border: 1px solid var(--color-border);
-    box-shadow: 0 2px 10px rgba(21, 101, 192, 0.07);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
     margin-bottom: 20px;
     min-width: 0;
 }
@@ -190,7 +181,6 @@ button:disabled {
     display: block;
     font-weight: bold;
     margin-bottom: 6px;
-    color: var(--color-text);
 }
 
 .form-group input {
@@ -208,18 +198,17 @@ button:disabled {
 .form-group input:focus {
     outline: none;
     border-color: var(--color-blue);
-    box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.12);
 }
 
 .field-error {
-    color: var(--color-error-text);
+    color: #d32f2f;
     font-size: 13px;
     margin-top: 5px;
     display: block;
 }
 
 .form-button {
-    background: var(--color-red);
+    background: var(--color-primary);
     color: var(--color-white);
     border: none;
     padding: 12px 25px;
@@ -230,13 +219,15 @@ button:disabled {
 }
 
 .form-button:hover {
-    background: var(--color-red-dark);
+    background: var(--color-primary-hover);
 }
 
 .form-button:disabled {
-    background: #ef9a9a;
+    background: #9fa8da;
     cursor: not-allowed;
 }
+
+/* ปุ่มรองสีเขียว */
 
 .cancel-button {
     background: var(--color-secondary);
@@ -244,13 +235,13 @@ button:disabled {
 }
 
 .cancel-button:hover {
-    background: var(--color-secondary-dark);
+    background: var(--color-secondary-hover);
 }
 
 .success-message {
     display: none;
-    background: var(--color-success-bg);
-    color: var(--color-success-text);
+    background: #e8f5e9;
+    color: var(--color-secondary);
     padding: 12px;
     border-radius: 7px;
     margin-top: 12px;
@@ -271,25 +262,15 @@ button:disabled {
     flex: 1;
     min-width: 0;
     padding: 13px;
-    background: var(--color-light-blue);
+    background: var(--color-light-blue-dark);
     color: var(--color-blue-dark);
     font-size: 15px;
     border-radius: 8px;
-    border: 1px solid var(--color-border);
-}
-
-.tab-button:hover {
-    background: #bbdefb;
 }
 
 .tab-button.active {
-    background: var(--color-red);
+    background: var(--color-blue);
     color: var(--color-white);
-    border-color: var(--color-red);
-}
-
-.tab-button.active:hover {
-    background: var(--color-red-dark);
 }
 
 .tab-content {
@@ -309,7 +290,7 @@ button:disabled {
     padding: 20px;
     border-radius: 12px;
     border: 1px solid var(--color-border);
-    box-shadow: 0 2px 10px rgba(21, 101, 192, 0.07);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
     margin-bottom: 20px;
     min-width: 0;
 }
@@ -334,7 +315,6 @@ button:disabled {
     display: block;
     font-weight: bold;
     margin-bottom: 6px;
-    color: var(--color-text);
 }
 
 .search-group input {
@@ -352,7 +332,6 @@ button:disabled {
 .search-group input:focus {
     outline: none;
     border-color: var(--color-blue);
-    box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.12);
 }
 
 .search-info {
@@ -372,12 +351,14 @@ button:disabled {
     flex-wrap: wrap;
 }
 
+/* ปุ่มล้างค้นหาสีเขียว */
+
 .clear-search-button {
-    background: var(--color-green);
+    background: var(--color-secondary);
 }
 
 .clear-search-button:hover {
-    background: var(--color-green-dark);
+    background: var(--color-secondary-hover);
 }
 
 /* =================================
@@ -389,7 +370,7 @@ button:disabled {
     padding: 15px;
     border-radius: 12px;
     border: 1px solid var(--color-border);
-    box-shadow: 0 2px 10px rgba(21, 101, 192, 0.07);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
     width: 100%;
     min-width: 0;
 }
@@ -425,15 +406,16 @@ th {
 
 td {
     padding: 10px 4px;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid #eeeeee;
     text-align: center;
     font-size: 12px;
+    color: var(--color-text);
     overflow-wrap: anywhere;
     word-break: break-word;
 }
 
 tr:hover {
-    background: #f5faff;
+    background: #f4faff;
 }
 
 .video-frame {
@@ -458,8 +440,8 @@ tr:hover {
 
 .status {
     display: inline-block;
-    background: var(--color-success-bg);
-    color: var(--color-success-text);
+    background: #e8f5e9;
+    color: var(--color-secondary);
     padding: 5px 10px;
     border-radius: 20px;
     font-size: 12px;
@@ -467,9 +449,13 @@ tr:hover {
 }
 
 .status-hidden {
-    background: var(--color-error-bg);
-    color: var(--color-error-text);
+    background: #ffebee;
+    color: #c62828;
 }
+
+/* =================================
+   ปุ่มจัดการ
+================================= */
 
 .action-buttons {
     display: flex;
@@ -485,34 +471,40 @@ tr:hover {
     font-size: 12px;
 }
 
+/* ปุ่มแก้ไขสีเขียว */
+
 .edit-button {
-    background: var(--color-green);
+    background: var(--color-secondary);
 }
 
 .edit-button:hover {
-    background: var(--color-green-dark);
+    background: var(--color-secondary-hover);
 }
 
+/* ปุ่มเปลี่ยนสถานะสีเขียว */
+
 .status-button {
-    background: var(--color-blue);
+    background: var(--color-secondary);
 }
 
 .status-button:hover {
-    background: var(--color-blue-dark);
+    background: var(--color-secondary-hover);
 }
 
+/* ปุ่มลบสีแดง */
+
 .delete-button {
-    background: var(--color-red);
+    background: var(--color-primary);
 }
 
 .delete-button:hover {
-    background: var(--color-red-dark);
+    background: var(--color-primary-hover);
 }
 
 .empty {
     text-align: center;
     padding: 30px;
-    color: var(--color-text-light);
+    color: #78909c;
     overflow-wrap: anywhere;
 }
 
@@ -586,10 +578,6 @@ tr:hover {
         font-size: 13px;
     }
 
-    .header-logo {
-        max-height: 58px;
-    }
-
     .form-container,
     .search-container {
         padding: 15px;
@@ -621,8 +609,6 @@ tr:hover {
         font-size: 18px;
     }
 
-    /* เปลี่ยนตารางเป็นการ์ด */
-
     .table-container table,
     .table-container tbody,
     .table-container tr,
@@ -640,16 +626,16 @@ tr:hover {
     }
 
     .table-container tbody tr {
-        background: var(--color-white);
+        background: white;
         border: 1px solid var(--color-border);
         border-radius: 12px;
         padding: 10px 12px;
         margin-bottom: 15px;
-        box-shadow: 0 2px 7px rgba(21, 101, 192, 0.07);
+        box-shadow: 0 2px 7px rgba(0,0,0,0.04);
     }
 
     .table-container tbody tr:hover {
-        background: #f5faff;
+        background: #f4faff;
     }
 
     .table-container td {
@@ -659,7 +645,7 @@ tr:hover {
         gap: 10px;
         text-align: left;
         padding: 11px 4px;
-        border-bottom: 1px solid var(--color-border);
+        border-bottom: 1px solid #eeeeee;
         font-size: 13px;
         min-width: 0;
         overflow-wrap: anywhere;
@@ -729,6 +715,18 @@ tr:hover {
 
     .header {
         padding: 18px 10px;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .header-logo {
+        max-width: 56px;
+        max-height: 56px;
+    }
+
+    .header-text {
+        width: 100%;
+        text-align: center;
     }
 
     .header h1 {
@@ -831,24 +829,19 @@ tr:hover {
 
 <div class="container">
 
-    <!-- หัวเว็บไซต์พร้อมโลโก้ -->
-
+    <!-- หัวเว็บและโลโก้ -->
     <div class="header">
 
-        <div class="header-content">
+        <img
+            src="IMG_1736.jpeg"
+            alt="โลโก้แอป"
+            class="header-logo"
+            onerror="this.style.display='none'"
+        >
 
-            <img
-                src="logo1.png"
-                alt="โลโก้แอป"
-                class="header-logo"
-                onerror="this.style.display='none';"
-            >
-
-            <div class="header-text">
-                <h1>🎵 เพลลิสต์เพลงทัศนศึกษา</h1>
-                <p>รวมเพลงสำหรับการเดินทางและกิจกรรมทัศนศึกษา</p>
-            </div>
-
+        <div class="header-text">
+            <h1>🎵 เพลลิสต์เพลงทัศนศึกษา</h1>
+            <p>รวมเพลงสำหรับการเดินทางและกิจกรรมทัศนศึกษา</p>
         </div>
 
     </div>
@@ -859,9 +852,7 @@ tr:hover {
     </div>
 
     <!-- เมนูแท็บ -->
-
     <div class="tabs">
-
         <button class="tab-button active" id="tabManage"
             onclick="switchTab('manage')">
             ➕ เพิ่มเพลง
@@ -871,15 +862,12 @@ tr:hover {
             onclick="switchTab('search')">
             🔍 ค้นหาเพลง
         </button>
-
     </div>
 
     <!-- แท็บที่ 1 เพิ่มเพลง -->
-
     <div id="manageTab" class="tab-content active">
 
         <div class="form-container">
-
             <h2 id="formTitle">➕ เพิ่มเพลงใหม่</h2>
 
             <form id="playlistForm">
@@ -920,13 +908,11 @@ tr:hover {
                 </div>
 
             </form>
-
         </div>
 
     </div>
 
     <!-- แท็บที่ 2 ค้นหาเพลง -->
-
     <div id="searchTab" class="tab-content">
 
         <div class="search-container">
@@ -968,12 +954,10 @@ tr:hover {
             </div>
 
             <div class="search-actions">
-
                 <button type="button" class="clear-search-button"
                     onclick="clearSearch()">
                     🧹 ล้างการค้นหา
                 </button>
-
             </div>
 
             <div class="search-info" id="searchResultCount">
@@ -985,7 +969,6 @@ tr:hover {
     </div>
 
     <!-- ตารางรายการเพลง -->
-
     <div id="loading" class="loading">
         กำลังโหลดรายการเพลง...
     </div>
@@ -998,7 +981,6 @@ tr:hover {
         </div>
 
         <table>
-
             <thead>
                 <tr>
                     <th style="width:5%">ID</th>
@@ -1014,7 +996,6 @@ tr:hover {
             </thead>
 
             <tbody id="playlistBody"></tbody>
-
         </table>
 
         <div id="emptyMessage" class="empty" style="display:none;">
